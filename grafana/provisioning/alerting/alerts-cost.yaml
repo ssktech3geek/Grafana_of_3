@@ -1,0 +1,132 @@
+# Generated alert rules. NOTE: '$$' is Grafana's escape for a literal '$' in provisioning files.
+apiVersion: 1
+groups:
+- orgId: 1
+  name: flight-recorder-cost
+  folder: LLM Flight Recorder
+  interval: 30s
+  rules:
+  - uid: fr-budget-burn-rate
+    title: Budget burn rate
+    condition: C
+    for: 1m
+    noDataState: OK
+    execErrState: OK
+    isPaused: false
+    labels:
+      severity: critical
+      app: llm-flight-recorder
+    annotations:
+      summary: At the current rate the daily LLM budget runs out in {{ printf "%.1f" $$values.B.Value }} hours
+      description: Rolling 24h spend plus the last-10-minute burn rate leaves about {{ printf "%.1f" $$values.B.Value }} hours of budget (negative = already exceeded).
+      probable_cause: 'A cost spike: runaway refine/agent loop, oversized prompts, or a traffic surge. In ''Cost per hour by kind'', a growing ''waste'' series means loops/retries; ''answer'' means volume or prompt size.'
+      suggested_fix: Open Tempo and search { name = "rag.generation" && span.rag.loop.iteration > 3 } for loops, or sort rag.ask traces by prompt.est_tokens. Cap MAX_LOOP_ITERATIONS and context size, switch to a cheaper model, or throttle the heavy user_id.
+      dashboard: /d/flight-recorder-main
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 900
+        to: 0
+      datasourceUid: fr-prometheus
+      model:
+        datasource: &id001
+          type: prometheus
+          uid: fr-prometheus
+        expr: (max(llm_budget_daily_dollars) - sum(increase(llm_cost_dollars_total[24h]))) / (sum(rate(llm_cost_dollars_total[10m])) * 3600)
+        instant: true
+        intervalMs: 1000
+        maxDataPoints: 43200
+        refId: A
+    - refId: B
+      datasourceUid: __expr__
+      relativeTimeRange:
+        from: 0
+        to: 0
+      model:
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: A
+        reducer: last
+        settings:
+          mode: dropNN
+        refId: B
+    - refId: C
+      datasourceUid: __expr__
+      relativeTimeRange:
+        from: 0
+        to: 0
+      model:
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: lt
+            params:
+            - 4
+        refId: C
+  - uid: fr-token-jump
+    title: Token usage per request jumped
+    condition: C
+    for: 30s
+    noDataState: OK
+    execErrState: OK
+    isPaused: false
+    labels:
+      severity: warning
+      app: llm-flight-recorder
+    annotations:
+      summary: Average tokens per request is {{ printf "%.1f" $$values.B.Value }}x the recent baseline
+      description: Average tokens per successful request over the last 2 minutes compared with the 15 minutes before that.
+      probable_cause: 'Prompt bloat: an oversized retrieved context, a prompt_version change that is more verbose, or a loop that re-sends growing history.'
+      suggested_fix: Check 'Tokens per request by prompt_version' to see whether one version caused it, then inspect the rag.prompt_build span (prompt.est_tokens, prompt.chars). Lower TOP_K or truncate context.
+      dashboard: /d/flight-recorder-main
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: fr-prometheus
+      model:
+        datasource: *id001
+        expr: ((sum(increase(llm_tokens_total{kind!="judge"}[2m])) / sum(increase(llm_requests_total{status="ok"}[2m]))) / (sum(increase(llm_tokens_total{kind!="judge"}[15m] offset 2m)) / sum(increase(llm_requests_total{status="ok"}[15m] offset 2m)))) and on() (sum(increase(llm_requests_total[2m])) > 3)
+        instant: true
+        intervalMs: 1000
+        maxDataPoints: 43200
+        refId: A
+    - refId: B
+      datasourceUid: __expr__
+      relativeTimeRange:
+        from: 0
+        to: 0
+      model:
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: reduce
+        expression: A
+        reducer: last
+        settings:
+          mode: dropNN
+        refId: B
+    - refId: C
+      datasourceUid: __expr__
+      relativeTimeRange:
+        from: 0
+        to: 0
+      model:
+        datasource:
+          type: __expr__
+          uid: __expr__
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 2
+        refId: C
