@@ -1,0 +1,147 @@
+{
+ "uid": "fr-overview",
+ "title": "LLM Flight Recorder: Overview",
+ "tags": [
+  "flight-recorder"
+ ],
+ "timezone": "browser",
+ "schemaVersion": 39,
+ "version": 1,
+ "editable": true,
+ "refresh": "10s",
+ "time": {
+  "from": "now-30m",
+  "to": "now"
+ },
+ "links": [
+  {
+   "title": "Flight Recorder views",
+   "type": "dashboards",
+   "tags": [
+    "flight-recorder"
+   ],
+   "asDropdown": false,
+   "includeVars": false,
+   "keepTime": true,
+   "icon": "external link"
+  }
+ ],
+ "templating": {
+  "list": [
+   {
+    "name": "prompt_version",
+    "label": "prompt_version",
+    "type": "query",
+    "datasource": {
+     "type": "prometheus",
+     "uid": "fr-prometheus"
+    },
+    "query": "label_values(llm_requests_total, prompt_version)",
+    "definition": "label_values(llm_requests_total, prompt_version)",
+    "refresh": 2,
+    "includeAll": true,
+    "multi": true,
+    "allValue": ".*",
+    "current": {
+     "text": "All",
+     "value": "$__all"
+    },
+    "sort": 1
+   },
+   {
+    "name": "model",
+    "label": "model",
+    "type": "query",
+    "datasource": {
+     "type": "prometheus",
+     "uid": "fr-prometheus"
+    },
+    "query": "label_values(llm_requests_total, model)",
+    "definition": "label_values(llm_requests_total, model)",
+    "refresh": 2,
+    "includeAll": true,
+    "multi": true,
+    "allValue": ".*",
+    "current": {
+     "text": "All",
+     "value": "$__all"
+    },
+    "sort": 1
+   },
+   {
+    "name": "feature",
+    "label": "feature",
+    "type": "query",
+    "datasource": {
+     "type": "prometheus",
+     "uid": "fr-prometheus"
+    },
+    "query": "label_values(llm_requests_total, feature)",
+    "definition": "label_values(llm_requests_total, feature)",
+    "refresh": 2,
+    "includeAll": true,
+    "multi": true,
+    "allValue": ".*",
+    "current": {
+     "text": "All",
+     "value": "$__all"
+    },
+    "sort": 1
+   }
+  ]
+ },
+ "annotations": {
+  "list": [
+   {
+    "name": "Healer actions",
+    "enable": true,
+    "iconColor": "purple",
+    "datasource": {
+     "type": "grafana",
+     "uid": "-- Grafana --"
+    },
+    "target": {
+     "type": "tags",
+     "limit": 100,
+     "matchAny": false,
+     "tags": [
+      "healer"
+     ]
+    }
+   },
+   {
+    "name": "Chaos injected",
+    "enable": true,
+    "iconColor": "orange",
+    "datasource": {
+     "type": "grafana",
+     "uid": "-- Grafana --"
+    },
+    "target": {
+     "type": "tags",
+     "limit": 100,
+     "matchAny": false,
+     "tags": [
+      "chaos"
+     ]
+    }
+   }
+  ]
+ },
+ "panels": [
+  {"id":1,"title":"Requests / min","type":"stat","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":0,"y":0,"w":4,"h":4},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"sum(rate(llm_requests_total{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\"}[5m]))*60","legendFormat":"__auto","refId":"A"}],"fieldConfig":{"defaults":{"unit":"none","decimals":1},"overrides":[]},"options":{"reduceOptions":{"calcs":["lastNotNull"]},"colorMode":"value"}},
+  {"id":2,"title":"Error rate","type":"stat","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":4,"y":0,"w":4,"h":4},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"100*(sum(rate(llm_requests_total{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\",status=\"error\"}[5m])) or vector(0))/sum(rate(llm_requests_total{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\"}[5m]))","legendFormat":"__auto","refId":"A"}],"fieldConfig":{"defaults":{"unit":"percent","decimals":1,"thresholds":{"mode":"absolute","steps":[{"color":"green","value":null},{"color":"orange","value":5},{"color":"red","value":20}]},"color":{"mode":"thresholds"}},"overrides":[]},"options":{"reduceOptions":{"calcs":["lastNotNull"]},"colorMode":"value"}},
+  {"id":3,"title":"p95 latency","type":"stat","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":8,"y":0,"w":4,"h":4},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"histogram_quantile(0.95, sum by (le)(rate(llm_request_duration_seconds_bucket{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\"}[5m])))","legendFormat":"__auto","refId":"A"}],"fieldConfig":{"defaults":{"unit":"s","decimals":2,"thresholds":{"mode":"absolute","steps":[{"color":"green","value":null},{"color":"orange","value":3},{"color":"red","value":6}]},"color":{"mode":"thresholds"}},"overrides":[]},"options":{"reduceOptions":{"calcs":["lastNotNull"]},"colorMode":"value"}},
+  {"id":4,"title":"TTFT p95 (streaming)","type":"stat","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":12,"y":0,"w":4,"h":4},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"histogram_quantile(0.95, sum by (le)(rate(llm_ttft_seconds_bucket{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\"}[5m])))","legendFormat":"__auto","refId":"A"}],"fieldConfig":{"defaults":{"unit":"s","decimals":2},"overrides":[]},"options":{"reduceOptions":{"calcs":["lastNotNull"]},"colorMode":"value"}},
+  {"id":5,"title":"Output tokens / sec","type":"stat","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":16,"y":0,"w":4,"h":4},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"sum(rate(llm_output_tokens_per_second_sum{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\"}[5m]))/sum(rate(llm_output_tokens_per_second_count{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\"}[5m]))","legendFormat":"__auto","refId":"A"}],"fieldConfig":{"defaults":{"unit":"none","decimals":0},"overrides":[]},"options":{"reduceOptions":{"calcs":["lastNotNull"]},"colorMode":"value"}},
+  {"id":6,"title":"Active healer overrides","type":"stat","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":20,"y":0,"w":4,"h":4},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"max(llm_overrides_active) or vector(0)","legendFormat":"__auto","refId":"A"}],"fieldConfig":{"defaults":{"unit":"none","thresholds":{"mode":"absolute","steps":[{"color":"green","value":null},{"color":"purple","value":1}]},"color":{"mode":"thresholds"}},"overrides":[]},"options":{"reduceOptions":{"calcs":["lastNotNull"]},"colorMode":"value"}},
+  {"id":7,"title":"Requests / min by status","type":"timeseries","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":0,"y":4,"w":12,"h":8},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"sum by (status)(rate(llm_requests_total{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\"}[1m]))*60","legendFormat":"{{status}}","refId":"A"}],"fieldConfig":{"defaults":{"unit":"none"},"overrides":[]},"options":{"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"multi"}}},
+  {"id":8,"title":"Latency p50 / p95 / p99","type":"timeseries","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":12,"y":4,"w":12,"h":8},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"histogram_quantile(0.5, sum by (le)(rate(llm_request_duration_seconds_bucket{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\"}[5m])))","legendFormat":"p50","refId":"A"},{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"histogram_quantile(0.95, sum by (le)(rate(llm_request_duration_seconds_bucket{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\"}[5m])))","legendFormat":"p95","refId":"B"},{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"histogram_quantile(0.99, sum by (le)(rate(llm_request_duration_seconds_bucket{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\"}[5m])))","legendFormat":"p99","refId":"C"}],"fieldConfig":{"defaults":{"unit":"s"},"overrides":[]},"options":{"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"multi"}}},
+  {"id":9,"title":"Tokens / min by type","type":"timeseries","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":0,"y":12,"w":8,"h":8},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"sum by (type)(rate(llm_tokens_total{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\",kind!=\"judge\"}[2m]))*60","legendFormat":"{{type}}","refId":"A"}],"fieldConfig":{"defaults":{"unit":"none"},"overrides":[]},"options":{"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"multi"}}},
+  {"id":10,"title":"RAG stage p95","type":"timeseries","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":8,"y":12,"w":8,"h":8},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"histogram_quantile(0.95, sum by (le,stage)(rate(rag_stage_duration_seconds_bucket{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\"}[5m])))","legendFormat":"{{stage}}","refId":"A"}],"fieldConfig":{"defaults":{"unit":"s"},"overrides":[]},"options":{"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"multi"}}},
+  {"id":11,"title":"LLM call p95 by kind","type":"timeseries","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":16,"y":12,"w":8,"h":8},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"histogram_quantile(0.95, sum by (le,kind)(rate(llm_call_duration_seconds_bucket{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\",status=\"ok\"}[5m])))","legendFormat":"{{kind}}","refId":"A"}],"fieldConfig":{"defaults":{"unit":"s"},"overrides":[]},"options":{"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"multi"}}},
+  {"id":12,"title":"Errors / min by type","type":"timeseries","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":0,"y":20,"w":8,"h":8},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"sum by (error_type)(rate(llm_requests_total{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\",status=\"error\"}[2m]))*60","legendFormat":"{{error_type}}","refId":"A"}],"fieldConfig":{"defaults":{"unit":"none"},"overrides":[]},"options":{"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"multi"}}},
+  {"id":13,"title":"Retries and fallbacks / min","type":"timeseries","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":8,"y":20,"w":8,"h":8},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"sum by (error_type)(rate(llm_retries_total{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\"}[2m]))*60","legendFormat":"retry {{error_type}}","refId":"A"},{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"sum by (reason)(rate(llm_fallbacks_total{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\"}[2m]))*60","legendFormat":"fallback {{reason}}","refId":"B"}],"fieldConfig":{"defaults":{"unit":"none"},"overrides":[]},"options":{"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"multi"}}},
+  {"id":14,"title":"TTFT p50 / p95","type":"timeseries","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":16,"y":20,"w":8,"h":8},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"histogram_quantile(0.5, sum by (le)(rate(llm_ttft_seconds_bucket{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\"}[5m])))","legendFormat":"p50","refId":"A"},{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"histogram_quantile(0.95, sum by (le)(rate(llm_ttft_seconds_bucket{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\"}[5m])))","legendFormat":"p95","refId":"B"}],"fieldConfig":{"defaults":{"unit":"s"},"overrides":[]},"options":{"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"multi"}}}
+ ]
+}

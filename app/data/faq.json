@@ -1,0 +1,82 @@
+[
+ {
+  "id": "admission",
+  "title": "Admission process",
+  "text": "Admission to the B.E. programs is based on the state CET score and the centralized counselling rounds. After allotment, students must report to the admission cell with original documents within 7 days and pay the first installment of the fees."
+ },
+ {
+  "id": "fees",
+  "title": "Fee payment",
+  "text": "Tuition fees are paid in two installments per year, in July and in January. Payment is made through the college ERP portal by UPI or net banking, and a late fee of 100 rupees per day applies after the due date."
+ },
+ {
+  "id": "hostel",
+  "title": "Hostel facilities",
+  "text": "The college has separate hostels for boys and girls with a mess, Wi-Fi and 24-hour security. Hostel allotment is first come first served and the application form is available on the portal until the end of July."
+ },
+ {
+  "id": "library",
+  "title": "Library timings",
+  "text": "The central library is open from 8 AM to 8 PM on weekdays and 9 AM to 2 PM on Saturdays. Students can borrow up to 4 books for 14 days and renew them online once."
+ },
+ {
+  "id": "exams",
+  "title": "Examination schedule",
+  "text": "Semester examinations are held in December and May. The timetable is published on the notice board and the portal at least 3 weeks before the first paper, and hall tickets are issued after the attendance requirement is met."
+ },
+ {
+  "id": "reval",
+  "title": "Revaluation of answer sheets",
+  "text": "Students can apply for photocopy and revaluation of an answer sheet within 7 days of result declaration. The revaluation fee is 500 rupees per subject and the revised result is announced within 30 days."
+ },
+ {
+  "id": "scholarship",
+  "title": "Scholarships",
+  "text": "Government scholarships are available for eligible categories and for students whose family income is below the prescribed limit. Applications are submitted on the state scholarship portal and verified by the scholarship cell before the end of October."
+ },
+ {
+  "id": "placements",
+  "title": "Training and placements",
+  "text": "The training and placement cell conducts aptitude training from the third semester and invites companies from August onwards. Students need at least 60 percent marks and no active backlogs to sit for campus placements."
+ },
+ {
+  "id": "attendance",
+  "title": "Attendance requirement",
+  "text": "A minimum of 75 percent attendance in each subject is mandatory to appear for the semester examination. Students with medical leave can submit a medical certificate to the class coordinator within 5 days of returning."
+ },
+ {
+  "id": "transport",
+  "title": "College bus service",
+  "text": "College buses run from major stations and suburbs to the campus on a fixed schedule. The annual bus pass costs 12000 rupees and can be purchased from the transport office with a passport size photo and the college ID card."
+ },
+ {
+  "id": "idcard",
+  "title": "Lost ID card",
+  "text": "If the college ID card is lost, the student must submit an application with a copy of the police complaint or an affidavit to the administrative office. A duplicate ID card is issued within 5 working days on payment of 200 rupees."
+ },
+ {
+  "id": "labs",
+  "title": "Computer labs and Wi-Fi",
+  "text": "Computer labs are open from 9 AM to 6 PM and the campus Wi-Fi is available in all academic buildings. Each student receives a login on the first day and must change the default password within 7 days."
+ },
+ {
+  "id": "clubs",
+  "title": "Student clubs and events",
+  "text": "The college has technical, cultural and sports clubs that recruit members in the first month of each academic year. Annual events include a technical festival in February and a cultural festival in March."
+ },
+ {
+  "id": "bonafide",
+  "title": "Bonafide certificate",
+  "text": "A bonafide certificate is issued by the administrative office within 3 working days on request. Students must submit the online form on the ERP portal and pay a fee of 50 rupees."
+ },
+ {
+  "id": "noc",
+  "title": "Internship NOC",
+  "text": "Students who receive an internship offer must apply for a no objection certificate from the training cell at least 10 days before the start date. The application needs the offer letter and approval from the head of department."
+ },
+ {
+  "id": "grievance",
+  "title": "Grievance and anti-ragging",
+  "text": "Students can report any grievance to the grievance redressal committee through the complaint box or the online form. The college follows a strict anti-ragging policy and complaints are handled confidentially within 15 days."
+ }
+]

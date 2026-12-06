@@ -1,0 +1,146 @@
+{
+ "uid": "fr-cost",
+ "title": "LLM Flight Recorder: Cost",
+ "tags": [
+  "flight-recorder"
+ ],
+ "timezone": "browser",
+ "schemaVersion": 39,
+ "version": 1,
+ "editable": true,
+ "refresh": "10s",
+ "time": {
+  "from": "now-30m",
+  "to": "now"
+ },
+ "links": [
+  {
+   "title": "Flight Recorder views",
+   "type": "dashboards",
+   "tags": [
+    "flight-recorder"
+   ],
+   "asDropdown": false,
+   "includeVars": false,
+   "keepTime": true,
+   "icon": "external link"
+  }
+ ],
+ "templating": {
+  "list": [
+   {
+    "name": "prompt_version",
+    "label": "prompt_version",
+    "type": "query",
+    "datasource": {
+     "type": "prometheus",
+     "uid": "fr-prometheus"
+    },
+    "query": "label_values(llm_requests_total, prompt_version)",
+    "definition": "label_values(llm_requests_total, prompt_version)",
+    "refresh": 2,
+    "includeAll": true,
+    "multi": true,
+    "allValue": ".*",
+    "current": {
+     "text": "All",
+     "value": "$__all"
+    },
+    "sort": 1
+   },
+   {
+    "name": "model",
+    "label": "model",
+    "type": "query",
+    "datasource": {
+     "type": "prometheus",
+     "uid": "fr-prometheus"
+    },
+    "query": "label_values(llm_requests_total, model)",
+    "definition": "label_values(llm_requests_total, model)",
+    "refresh": 2,
+    "includeAll": true,
+    "multi": true,
+    "allValue": ".*",
+    "current": {
+     "text": "All",
+     "value": "$__all"
+    },
+    "sort": 1
+   },
+   {
+    "name": "feature",
+    "label": "feature",
+    "type": "query",
+    "datasource": {
+     "type": "prometheus",
+     "uid": "fr-prometheus"
+    },
+    "query": "label_values(llm_requests_total, feature)",
+    "definition": "label_values(llm_requests_total, feature)",
+    "refresh": 2,
+    "includeAll": true,
+    "multi": true,
+    "allValue": ".*",
+    "current": {
+     "text": "All",
+     "value": "$__all"
+    },
+    "sort": 1
+   }
+  ]
+ },
+ "annotations": {
+  "list": [
+   {
+    "name": "Healer actions",
+    "enable": true,
+    "iconColor": "purple",
+    "datasource": {
+     "type": "grafana",
+     "uid": "-- Grafana --"
+    },
+    "target": {
+     "type": "tags",
+     "limit": 100,
+     "matchAny": false,
+     "tags": [
+      "healer"
+     ]
+    }
+   },
+   {
+    "name": "Chaos injected",
+    "enable": true,
+    "iconColor": "orange",
+    "datasource": {
+     "type": "grafana",
+     "uid": "-- Grafana --"
+    },
+    "target": {
+     "type": "tags",
+     "limit": 100,
+     "matchAny": false,
+     "tags": [
+      "chaos"
+     ]
+    }
+   }
+  ]
+ },
+ "panels": [
+  {"id":1,"title":"Cost (selected range)","type":"stat","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":0,"y":0,"w":5,"h":4},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"sum(increase(llm_cost_dollars_total{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\"}[$__range]))","legendFormat":"__auto","refId":"A"}],"fieldConfig":{"defaults":{"unit":"currencyUSD","decimals":4},"overrides":[]},"options":{"reduceOptions":{"calcs":["lastNotNull"]},"colorMode":"value"}},
+  {"id":2,"title":"Cost per successful outcome","type":"stat","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":5,"y":0,"w":5,"h":4},"description":"Total cost (answers + judge + waste) / thumbs-up answers.","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"sum(increase(llm_cost_dollars_total{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\"}[$__range])) / sum(increase(llm_feedback_total{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\",rating=\"up\"}[$__range]))","legendFormat":"__auto","refId":"A"}],"fieldConfig":{"defaults":{"unit":"currencyUSD","decimals":5},"overrides":[]},"options":{"reduceOptions":{"calcs":["lastNotNull"]},"colorMode":"value"}},
+  {"id":3,"title":"Waste share (range)","type":"stat","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":10,"y":0,"w":5,"h":4},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"100*sum(increase(llm_cost_dollars_total{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\",kind=\"waste\"}[$__range]))/sum(increase(llm_cost_dollars_total{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\"}[$__range]))","legendFormat":"__auto","refId":"A"}],"fieldConfig":{"defaults":{"unit":"percent","decimals":1},"overrides":[]},"options":{"reduceOptions":{"calcs":["lastNotNull"]},"colorMode":"value"}},
+  {"id":4,"title":"Burn rate now","type":"stat","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":15,"y":0,"w":4,"h":4},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"sum(rate(llm_cost_dollars_total{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\"}[5m]))*3600","legendFormat":"__auto","refId":"A"}],"fieldConfig":{"defaults":{"unit":"currencyUSD","decimals":3},"overrides":[]},"options":{"reduceOptions":{"calcs":["lastNotNull"]},"colorMode":"value"}},
+  {"id":5,"title":"Hours of daily budget left","type":"stat","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":19,"y":0,"w":5,"h":4},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"(max(llm_budget_daily_dollars) - sum(increase(llm_cost_dollars_total[24h]))) / (sum(rate(llm_cost_dollars_total[10m])) * 3600)","legendFormat":"__auto","refId":"A"}],"fieldConfig":{"defaults":{"unit":"h","decimals":1,"thresholds":{"mode":"absolute","steps":[{"color":"red","value":null},{"color":"orange","value":4},{"color":"green","value":12}]},"color":{"mode":"thresholds"}},"overrides":[]},"options":{"reduceOptions":{"calcs":["lastNotNull"]},"colorMode":"value"}},
+  {"id":6,"title":"Cost per hour by kind","type":"timeseries","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":0,"y":4,"w":8,"h":8},"description":"answer | waste (retries, failed calls, runaway loops) | judge","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"sum by (kind)(rate(llm_cost_dollars_total{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\"}[5m]))*3600","legendFormat":"{{kind}}","refId":"A"}],"fieldConfig":{"defaults":{"unit":"currencyUSD"},"overrides":[]},"options":{"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"multi"}}},
+  {"id":7,"title":"Cost per successful outcome (10m)","type":"timeseries","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":8,"y":4,"w":8,"h":8},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"sum(increase(llm_cost_dollars_total{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\"}[10m])) / sum(increase(llm_feedback_total{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\",rating=\"up\"}[10m]))","legendFormat":"__auto","refId":"A"}],"fieldConfig":{"defaults":{"unit":"currencyUSD"},"overrides":[]},"options":{"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"multi"}}},
+  {"id":8,"title":"Waste share over time","type":"timeseries","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":16,"y":4,"w":8,"h":8},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"100*sum(rate(llm_cost_dollars_total{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\",kind=\"waste\"}[5m]))/sum(rate(llm_cost_dollars_total{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\"}[5m]))","legendFormat":"__auto","refId":"A"}],"fieldConfig":{"defaults":{"unit":"percent"},"overrides":[]},"options":{"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"multi"}}},
+  {"id":9,"title":"Hours of budget left (alert expression)","type":"timeseries","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":0,"y":12,"w":8,"h":8},"description":"Same expression the burn-rate alert uses; ignores the variables.","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"(max(llm_budget_daily_dollars) - sum(increase(llm_cost_dollars_total[24h]))) / (sum(rate(llm_cost_dollars_total[10m])) * 3600)","legendFormat":"__auto","refId":"A"}],"fieldConfig":{"defaults":{"unit":"h"},"overrides":[]},"options":{"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"multi"}}},
+  {"id":10,"title":"Cost per request by prompt_version","type":"timeseries","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":8,"y":12,"w":8,"h":8},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"sum by (prompt_version)(rate(llm_cost_dollars_total{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\"}[5m])) / sum by (prompt_version)(rate(llm_requests_total{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\"}[5m]))","legendFormat":"{{prompt_version}}","refId":"A"}],"fieldConfig":{"defaults":{"unit":"currencyUSD"},"overrides":[]},"options":{"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"multi"}}},
+  {"id":11,"title":"Tokens per request by prompt_version","type":"timeseries","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":16,"y":12,"w":8,"h":8},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"sum by (prompt_version)(rate(llm_tokens_total{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\",kind!=\"judge\"}[5m])) / sum by (prompt_version)(rate(llm_requests_total{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\",status=\"ok\"}[5m]))","legendFormat":"{{prompt_version}}","refId":"A"}],"fieldConfig":{"defaults":{"unit":"none"},"overrides":[]},"options":{"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"multi"}}},
+  {"id":12,"title":"Cost per hour by model","type":"timeseries","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":0,"y":20,"w":12,"h":8},"description":"Shows traffic moving to the fallback model after a healer action.","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"sum by (model)(rate(llm_cost_dollars_total{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\"}[5m]))*3600","legendFormat":"{{model}}","refId":"A"}],"fieldConfig":{"defaults":{"unit":"currencyUSD"},"overrides":[]},"options":{"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"multi"}}},
+  {"id":13,"title":"Top users by cost per hour","type":"timeseries","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":12,"y":20,"w":12,"h":8},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"topk(5, sum by (user_id)(rate(llm_cost_dollars_total{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\"}[5m]))*3600)","legendFormat":"{{user_id}}","refId":"A"}],"fieldConfig":{"defaults":{"unit":"currencyUSD"},"overrides":[]},"options":{"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"multi"}}}
+ ]
+}

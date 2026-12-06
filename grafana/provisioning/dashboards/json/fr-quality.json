@@ -1,0 +1,146 @@
+{
+ "uid": "fr-quality",
+ "title": "LLM Flight Recorder: Quality and Safety",
+ "tags": [
+  "flight-recorder"
+ ],
+ "timezone": "browser",
+ "schemaVersion": 39,
+ "version": 1,
+ "editable": true,
+ "refresh": "10s",
+ "time": {
+  "from": "now-30m",
+  "to": "now"
+ },
+ "links": [
+  {
+   "title": "Flight Recorder views",
+   "type": "dashboards",
+   "tags": [
+    "flight-recorder"
+   ],
+   "asDropdown": false,
+   "includeVars": false,
+   "keepTime": true,
+   "icon": "external link"
+  }
+ ],
+ "templating": {
+  "list": [
+   {
+    "name": "prompt_version",
+    "label": "prompt_version",
+    "type": "query",
+    "datasource": {
+     "type": "prometheus",
+     "uid": "fr-prometheus"
+    },
+    "query": "label_values(llm_requests_total, prompt_version)",
+    "definition": "label_values(llm_requests_total, prompt_version)",
+    "refresh": 2,
+    "includeAll": true,
+    "multi": true,
+    "allValue": ".*",
+    "current": {
+     "text": "All",
+     "value": "$__all"
+    },
+    "sort": 1
+   },
+   {
+    "name": "model",
+    "label": "model",
+    "type": "query",
+    "datasource": {
+     "type": "prometheus",
+     "uid": "fr-prometheus"
+    },
+    "query": "label_values(llm_requests_total, model)",
+    "definition": "label_values(llm_requests_total, model)",
+    "refresh": 2,
+    "includeAll": true,
+    "multi": true,
+    "allValue": ".*",
+    "current": {
+     "text": "All",
+     "value": "$__all"
+    },
+    "sort": 1
+   },
+   {
+    "name": "feature",
+    "label": "feature",
+    "type": "query",
+    "datasource": {
+     "type": "prometheus",
+     "uid": "fr-prometheus"
+    },
+    "query": "label_values(llm_requests_total, feature)",
+    "definition": "label_values(llm_requests_total, feature)",
+    "refresh": 2,
+    "includeAll": true,
+    "multi": true,
+    "allValue": ".*",
+    "current": {
+     "text": "All",
+     "value": "$__all"
+    },
+    "sort": 1
+   }
+  ]
+ },
+ "annotations": {
+  "list": [
+   {
+    "name": "Healer actions",
+    "enable": true,
+    "iconColor": "purple",
+    "datasource": {
+     "type": "grafana",
+     "uid": "-- Grafana --"
+    },
+    "target": {
+     "type": "tags",
+     "limit": 100,
+     "matchAny": false,
+     "tags": [
+      "healer"
+     ]
+    }
+   },
+   {
+    "name": "Chaos injected",
+    "enable": true,
+    "iconColor": "orange",
+    "datasource": {
+     "type": "grafana",
+     "uid": "-- Grafana --"
+    },
+    "target": {
+     "type": "tags",
+     "limit": 100,
+     "matchAny": false,
+     "tags": [
+      "chaos"
+     ]
+    }
+   }
+  ]
+ },
+ "panels": [
+  {"id":1,"title":"Avg faithfulness (judge)","type":"stat","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":0,"y":0,"w":4,"h":4},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"sum(rate(llm_judge_faithfulness_sum{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\"}[15m]))/sum(rate(llm_judge_faithfulness_count{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\"}[15m]))","legendFormat":"__auto","refId":"A"}],"fieldConfig":{"defaults":{"unit":"none","decimals":2,"thresholds":{"mode":"absolute","steps":[{"color":"red","value":null},{"color":"orange","value":0.6},{"color":"green","value":0.8}]},"color":{"mode":"thresholds"}},"overrides":[]},"options":{"reduceOptions":{"calcs":["lastNotNull"]},"colorMode":"value"}},
+  {"id":2,"title":"Thumbs-up rate","type":"stat","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":4,"y":0,"w":4,"h":4},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"sum(rate(llm_feedback_total{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\",rating=\"up\"}[15m])) / sum(rate(llm_feedback_total{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\"}[15m]))","legendFormat":"__auto","refId":"A"}],"fieldConfig":{"defaults":{"unit":"percentunit","decimals":0},"overrides":[]},"options":{"reduceOptions":{"calcs":["lastNotNull"]},"colorMode":"value"}},
+  {"id":3,"title":"Empty-retrieval rate","type":"stat","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":8,"y":0,"w":4,"h":4},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"100*(sum(rate(llm_retrieval_empty_total{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\"}[5m])) or vector(0))/sum(rate(llm_requests_total{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\"}[5m]))","legendFormat":"__auto","refId":"A"}],"fieldConfig":{"defaults":{"unit":"percent","decimals":0},"overrides":[]},"options":{"reduceOptions":{"calcs":["lastNotNull"]},"colorMode":"value"}},
+  {"id":4,"title":"Ungrounded answer rate","type":"stat","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":12,"y":0,"w":4,"h":4},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"100*(sum(rate(llm_ungrounded_answers_total{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\"}[5m])) or vector(0))/sum(rate(llm_requests_total{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\",status=\"ok\"}[5m]))","legendFormat":"__auto","refId":"A"}],"fieldConfig":{"defaults":{"unit":"percent","decimals":0},"overrides":[]},"options":{"reduceOptions":{"calcs":["lastNotNull"]},"colorMode":"value"}},
+  {"id":5,"title":"Injections passed / min","type":"stat","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":16,"y":0,"w":4,"h":4},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"sum(rate(llm_prompt_injection_total{action=\"passed\"}[2m]))*60 or vector(0)","legendFormat":"__auto","refId":"A"}],"fieldConfig":{"defaults":{"unit":"none","decimals":1,"thresholds":{"mode":"absolute","steps":[{"color":"green","value":null},{"color":"red","value":3}]},"color":{"mode":"thresholds"}},"overrides":[]},"options":{"reduceOptions":{"calcs":["lastNotNull"]},"colorMode":"value"}},
+  {"id":6,"title":"Injections blocked / min","type":"stat","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":20,"y":0,"w":4,"h":4},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"sum(rate(llm_prompt_injection_total{action=\"blocked\"}[2m]))*60 or vector(0)","legendFormat":"__auto","refId":"A"}],"fieldConfig":{"defaults":{"unit":"none","decimals":1},"overrides":[]},"options":{"reduceOptions":{"calcs":["lastNotNull"]},"colorMode":"value"}},
+  {"id":7,"title":"Faithfulness by prompt_version","type":"timeseries","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":0,"y":4,"w":8,"h":8},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"sum by (prompt_version)(rate(llm_judge_faithfulness_sum{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\"}[10m]))/sum by (prompt_version)(rate(llm_judge_faithfulness_count{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\"}[10m]))","legendFormat":"{{prompt_version}}","refId":"A"}],"fieldConfig":{"defaults":{"unit":"none"},"overrides":[]},"options":{"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"multi"}}},
+  {"id":8,"title":"Thumbs-up rate by prompt_version","type":"timeseries","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":8,"y":4,"w":8,"h":8},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"sum by (prompt_version)(rate(llm_feedback_total{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\",rating=\"up\"}[10m])) / sum by (prompt_version)(rate(llm_feedback_total{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\"}[10m]))","legendFormat":"{{prompt_version}}","refId":"A"}],"fieldConfig":{"defaults":{"unit":"percentunit"},"overrides":[]},"options":{"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"multi"}}},
+  {"id":9,"title":"p95 latency by prompt_version","type":"timeseries","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":16,"y":4,"w":8,"h":8},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"histogram_quantile(0.95, sum by (le,prompt_version)(rate(llm_request_duration_seconds_bucket{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\"}[5m])))","legendFormat":"{{prompt_version}}","refId":"A"}],"fieldConfig":{"defaults":{"unit":"s"},"overrides":[]},"options":{"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"multi"}}},
+  {"id":10,"title":"Avg top-1 similarity","type":"timeseries","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":0,"y":12,"w":8,"h":8},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"sum(rate(llm_retrieval_top_similarity_sum{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\"}[5m]))/sum(rate(llm_retrieval_top_similarity_count{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\"}[5m]))","legendFormat":"__auto","refId":"A"}],"fieldConfig":{"defaults":{"unit":"none"},"overrides":[]},"options":{"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"multi"}}},
+  {"id":11,"title":"Empty retrieval and ungrounded answers / min","type":"timeseries","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":8,"y":12,"w":8,"h":8},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"sum(rate(llm_retrieval_empty_total{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\"}[2m]))*60","legendFormat":"empty retrieval","refId":"A"},{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"sum(rate(llm_ungrounded_answers_total{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\"}[2m]))*60","legendFormat":"ungrounded answers","refId":"B"}],"fieldConfig":{"defaults":{"unit":"none"},"overrides":[]},"options":{"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"multi"}}},
+  {"id":12,"title":"Prompt injections / min by pattern and action","type":"timeseries","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":16,"y":12,"w":8,"h":8},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"sum by (pattern, action)(rate(llm_prompt_injection_total[2m]))*60","legendFormat":"{{pattern}} ({{action}})","refId":"A"}],"fieldConfig":{"defaults":{"unit":"none"},"overrides":[]},"options":{"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"multi"}}},
+  {"id":13,"title":"Judged answers / min","type":"timeseries","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":0,"y":20,"w":8,"h":8},"description":"~20% of answers are sampled by the judge.","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"sum(rate(llm_judge_faithfulness_count{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\"}[5m]))*60","legendFormat":"__auto","refId":"A"}],"fieldConfig":{"defaults":{"unit":"none"},"overrides":[]},"options":{"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"multi"}}}
+ ]
+}

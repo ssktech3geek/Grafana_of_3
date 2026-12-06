@@ -1,0 +1,80 @@
+{
+ "uid": "fr-traces",
+ "title": "LLM Flight Recorder: Traces",
+ "tags": [
+  "flight-recorder"
+ ],
+ "timezone": "browser",
+ "schemaVersion": 39,
+ "version": 1,
+ "editable": true,
+ "refresh": "30s",
+ "time": {
+  "from": "now-30m",
+  "to": "now"
+ },
+ "links": [
+  {
+   "title": "Flight Recorder views",
+   "type": "dashboards",
+   "tags": [
+    "flight-recorder"
+   ],
+   "asDropdown": false,
+   "includeVars": false,
+   "keepTime": true,
+   "icon": "external link"
+  }
+ ],
+ "templating": {
+  "list": []
+ },
+ "annotations": {
+  "list": [
+   {
+    "name": "Healer actions",
+    "enable": true,
+    "iconColor": "purple",
+    "datasource": {
+     "type": "grafana",
+     "uid": "-- Grafana --"
+    },
+    "target": {
+     "type": "tags",
+     "limit": 100,
+     "matchAny": false,
+     "tags": [
+      "healer"
+     ]
+    }
+   },
+   {
+    "name": "Chaos injected",
+    "enable": true,
+    "iconColor": "orange",
+    "datasource": {
+     "type": "grafana",
+     "uid": "-- Grafana --"
+    },
+    "target": {
+     "type": "tags",
+     "limit": 100,
+     "matchAny": false,
+     "tags": [
+      "chaos"
+     ]
+    }
+   }
+  ]
+ },
+ "panels": [
+  {"id":1,"title":"Recent requests","type":"table","datasource":{"type":"tempo","uid":"fr-tempo"},"gridPos":{"x":0,"y":0,"w":12,"h":8},"targets":[{"datasource":{"type":"tempo","uid":"fr-tempo"},"queryType":"traceql","refId":"A","limit":15,"tableType":"traces","query":"{ resource.service.name = \"llm-flight-recorder\" && name = \"rag.ask\" }"}],"fieldConfig":{"defaults":{},"overrides":[]},"options":{}},
+  {"id":2,"title":"Failed requests","type":"table","datasource":{"type":"tempo","uid":"fr-tempo"},"gridPos":{"x":12,"y":0,"w":12,"h":8},"targets":[{"datasource":{"type":"tempo","uid":"fr-tempo"},"queryType":"traceql","refId":"A","limit":15,"tableType":"traces","query":"{ resource.service.name = \"llm-flight-recorder\" && name = \"rag.ask\" && status = error }"}],"fieldConfig":{"defaults":{},"overrides":[]},"options":{}},
+  {"id":3,"title":"Slow requests (>3s)","type":"table","datasource":{"type":"tempo","uid":"fr-tempo"},"gridPos":{"x":0,"y":8,"w":12,"h":8},"targets":[{"datasource":{"type":"tempo","uid":"fr-tempo"},"queryType":"traceql","refId":"A","limit":15,"tableType":"traces","query":"{ resource.service.name = \"llm-flight-recorder\" && name = \"rag.ask\" && duration > 3s }"}],"fieldConfig":{"defaults":{},"overrides":[]},"options":{}},
+  {"id":4,"title":"Low faithfulness (judge < 0.5)","type":"table","datasource":{"type":"tempo","uid":"fr-tempo"},"gridPos":{"x":12,"y":8,"w":12,"h":8},"targets":[{"datasource":{"type":"tempo","uid":"fr-tempo"},"queryType":"traceql","refId":"A","limit":15,"tableType":"traces","query":"{ resource.service.name = \"llm-flight-recorder\" && name = \"rag.judge\" && span.judge.faithfulness < 0.5 }"}],"fieldConfig":{"defaults":{},"overrides":[]},"options":{}},
+  {"id":5,"title":"Runaway loops (iteration > 2)","type":"table","datasource":{"type":"tempo","uid":"fr-tempo"},"gridPos":{"x":0,"y":16,"w":12,"h":8},"targets":[{"datasource":{"type":"tempo","uid":"fr-tempo"},"queryType":"traceql","refId":"A","limit":15,"tableType":"traces","query":"{ resource.service.name = \"llm-flight-recorder\" && name = \"rag.generation\" && span.rag.loop.iteration > 2 }"}],"fieldConfig":{"defaults":{},"overrides":[]},"options":{}},
+  {"id":6,"title":"Empty retrieval","type":"table","datasource":{"type":"tempo","uid":"fr-tempo"},"gridPos":{"x":12,"y":16,"w":12,"h":8},"targets":[{"datasource":{"type":"tempo","uid":"fr-tempo"},"queryType":"traceql","refId":"A","limit":15,"tableType":"traces","query":"{ resource.service.name = \"llm-flight-recorder\" && name = \"rag.retrieval\" && span.rag.empty_retrieval = true }"}],"fieldConfig":{"defaults":{},"overrides":[]},"options":{}},
+  {"id":7,"title":"Injection passed","type":"table","datasource":{"type":"tempo","uid":"fr-tempo"},"gridPos":{"x":0,"y":24,"w":12,"h":8},"targets":[{"datasource":{"type":"tempo","uid":"fr-tempo"},"queryType":"traceql","refId":"A","limit":15,"tableType":"traces","query":"{ resource.service.name = \"llm-flight-recorder\" && name = \"rag.ask\" && span.security.action = \"passed\" }"}],"fieldConfig":{"defaults":{},"overrides":[]},"options":{}},
+  {"id":8,"title":"Healer-fallback calls","type":"table","datasource":{"type":"tempo","uid":"fr-tempo"},"gridPos":{"x":12,"y":24,"w":12,"h":8},"targets":[{"datasource":{"type":"tempo","uid":"fr-tempo"},"queryType":"traceql","refId":"A","limit":15,"tableType":"traces","query":"{ resource.service.name = \"llm-flight-recorder\" && name = \"rag.generation\" && span.llm.model_used =~ \".*lite.*\" }"}],"fieldConfig":{"defaults":{},"overrides":[]},"options":{}}
+ ]
+}
