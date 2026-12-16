@@ -1,0 +1,702 @@
+[
+ {
+  "id": "admissions-01",
+  "title": "Eligibility criteria",
+  "category": "admissions",
+  "length_class": "short",
+  "text": "Candidates need at least 45 percent in the qualifying exam and a valid entrance score to apply for the B.E. programmes."
+ },
+ {
+  "id": "admissions-02",
+  "title": "Documents required",
+  "category": "admissions",
+  "length_class": "short",
+  "text": "Bring your mark sheets, entrance score card, leaving certificate, domicile proof and 3 passport photographs for admission."
+ },
+ {
+  "id": "admissions-03",
+  "title": "Counselling rounds",
+  "category": "admissions",
+  "length_class": "medium",
+  "text": "Seat allotment happens in 3 counselling rounds, and you must confirm each allotment online within 48 hours. Candidates from outside the state may need one extra attested document. Incomplete applications are held for 3 working days before they lapse."
+ },
+ {
+  "id": "admissions-04",
+  "title": "Migration certificate",
+  "category": "admissions",
+  "length_class": "medium",
+  "text": "Students from other boards submit a migration certificate to the admission cell within 60 days of joining. Questions about migration certificate can be sent to the admission cell from the student portal. Candidates from outside the state may need one extra attested document."
+ },
+ {
+  "id": "admissions-05",
+  "title": "Admission cancellation and refund",
+  "category": "admissions",
+  "length_class": "short",
+  "text": "If you cancel before June the fees are refunded after deducting a processing charge of 200 rupees."
+ },
+ {
+  "id": "admissions-06",
+  "title": "Lateral entry admission",
+  "category": "admissions",
+  "length_class": "long",
+  "text": "Diploma holders can join the second year through lateral entry if they clear the separate entrance test. Incomplete applications are held for 7 working days before they lapse. Applications are processed in the order they are verified by the admission cell. Questions about lateral entry admission can be sent to the admission cell from the student portal. Keep both the original and two photocopies of every document ready. Note: this information applies to the current academic year and may be revised by the college."
+ },
+ {
+  "id": "admissions-07",
+  "title": "Reservation categories",
+  "category": "admissions",
+  "length_class": "medium",
+  "text": "Seats are reserved for government categories as per state rules, and a valid caste or category certificate is mandatory. Questions about reservation categories can be sent to the admission cell from the student portal. Applications are processed in the order they are verified by the admission cell."
+ },
+ {
+  "id": "admissions-08",
+  "title": "Provisional admission",
+  "category": "admissions",
+  "length_class": "short",
+  "text": "A provisional admission stays valid for 45 days and is confirmed only after the final document verification."
+ },
+ {
+  "id": "admissions-09",
+  "title": "Document verification",
+  "category": "admissions",
+  "length_class": "medium",
+  "text": "Original documents are verified at the admission cell on the reporting day between 9 AM and 4 PM. Keep both the original and two photocopies of every document ready. Candidates from outside the state may need one extra attested document."
+ },
+ {
+  "id": "admissions-10",
+  "title": "Orientation programme",
+  "category": "admissions",
+  "length_class": "long",
+  "text": "A 10 day orientation programme introduces new students to the campus, faculty and academic rules before classes start. Applications are processed in the order they are verified by the admission cell. Keep both the original and two photocopies of every document ready. Candidates from outside the state may need one extra attested document. Incomplete applications are held for 10 working days before they lapse. Note: this information applies to the current academic year and may be revised by the college."
+ },
+ {
+  "id": "exams-01",
+  "title": "Hall ticket download",
+  "category": "exams",
+  "length_class": "medium",
+  "text": "Hall tickets are released on the ERP portal 10 days before the first paper and are required for entry. Dates may change, so check the portal a day before every paper. Students with a genuine medical reason can apply for special consideration."
+ },
+ {
+  "id": "exams-02",
+  "title": "Exam timetable",
+  "category": "exams",
+  "length_class": "long",
+  "text": "The semester timetable is published at least 5 weeks before the first paper on the notice board and the portal. Dates may change, so check the portal a day before every paper. Queries about exam timetable must be raised with the examination cell in writing. The examination cell publishes official notices on the notice board and the ERP portal. Students with a genuine medical reason can apply for special consideration. Note: this information applies to the current academic year and may be revised by the college."
+ },
+ {
+  "id": "exams-03",
+  "title": "Re-evaluation of answer sheets",
+  "category": "exams",
+  "length_class": "medium",
+  "text": "You can apply for re-evaluation within 14 days of the result by paying 50 rupees per subject. Dates may change, so check the portal a day before every paper. The examination cell publishes official notices on the notice board and the ERP portal."
+ },
+ {
+  "id": "exams-04",
+  "title": "Supplementary exams",
+  "category": "exams",
+  "length_class": "medium",
+  "text": "Students with a backlog can appear in the supplementary exam held in September by paying the exam fee. The examination cell publishes official notices on the notice board and the ERP portal. Queries about supplementary exams must be raised with the examination cell in writing."
+ },
+ {
+  "id": "exams-05",
+  "title": "Result declaration",
+  "category": "exams",
+  "length_class": "short",
+  "text": "Results are declared within 45 days of the last paper and are available on the ERP portal."
+ },
+ {
+  "id": "exams-06",
+  "title": "Grading system",
+  "category": "exams",
+  "length_class": "long",
+  "text": "Marks are converted to grade points on a ten point scale, and a grade below the pass grade counts as a backlog. Students with a genuine medical reason can apply for special consideration. Always carry your college identity card to the examination hall. The examination cell publishes official notices on the notice board and the ERP portal. Dates may change, so check the portal a day before every paper. Note: this information applies to the current academic year and may be revised by the college."
+ },
+ {
+  "id": "exams-07",
+  "title": "Attendance shortage",
+  "category": "exams",
+  "length_class": "short",
+  "text": "A minimum of 75 percent attendance in each subject is needed to sit for the semester exam."
+ },
+ {
+  "id": "exams-08",
+  "title": "Exam malpractice policy",
+  "category": "exams",
+  "length_class": "short",
+  "text": "Any malpractice is reported to the discipline committee and can lead to cancellation of the paper."
+ },
+ {
+  "id": "exams-09",
+  "title": "Photocopy of answer sheet",
+  "category": "exams",
+  "length_class": "long",
+  "text": "A photocopy of your evaluated answer sheet can be requested within 10 days for 500 rupees. Always carry your college identity card to the examination hall. Queries about photocopy of answer sheet must be raised with the examination cell in writing. Dates may change, so check the portal a day before every paper. Students with a genuine medical reason can apply for special consideration. Note: this information applies to the current academic year and may be revised by the college."
+ },
+ {
+  "id": "exams-10",
+  "title": "Internal assessment marks",
+  "category": "exams",
+  "length_class": "medium",
+  "text": "Internal marks come from two class tests, assignments and attendance, and are displayed on the portal before the exam. Queries about internal assessment marks must be raised with the examination cell in writing. Dates may change, so check the portal a day before every paper."
+ },
+ {
+  "id": "fees-01",
+  "title": "Tuition fee installments",
+  "category": "fees",
+  "length_class": "short",
+  "text": "Tuition fees are paid in two installments, one in July and one in January, through the ERP portal."
+ },
+ {
+  "id": "fees-02",
+  "title": "Late fee penalty",
+  "category": "fees",
+  "length_class": "short",
+  "text": "A late fee of 100 rupees per week applies if the installment is not paid by the due date."
+ },
+ {
+  "id": "fees-03",
+  "title": "Fee receipt download",
+  "category": "fees",
+  "length_class": "medium",
+  "text": "After payment the receipt can be downloaded from the portal under the accounts section within 3 hours. For problems with fee receipt download, contact the accounts office between 10 AM and 4 PM. Fees once paid are adjusted only as per the refund policy."
+ },
+ {
+  "id": "fees-04",
+  "title": "Refund policy",
+  "category": "fees",
+  "length_class": "long",
+  "text": "Refunds are processed within 65 days to the original payment source after approval from the accounts office. Fees once paid are adjusted only as per the refund policy. Keep the transaction reference number until the receipt appears. Receipts are generated by the accounts office and are available on the portal. For problems with refund policy, contact the accounts office between 10 AM and 4 PM. Note: this information applies to the current academic year and may be revised by the college."
+ },
+ {
+  "id": "fees-05",
+  "title": "Exam fee payment",
+  "category": "fees",
+  "length_class": "medium",
+  "text": "The exam fee is collected separately before the hall ticket is issued and is 250 rupees per semester. Receipts are generated by the accounts office and are available on the portal. Payments made after the due date attract a late fee."
+ },
+ {
+  "id": "fees-06",
+  "title": "Hostel fee payment",
+  "category": "fees",
+  "length_class": "short",
+  "text": "Hostel and mess fees are paid along with the first installment and are not included in the tuition fee."
+ },
+ {
+  "id": "fees-07",
+  "title": "Fee concession",
+  "category": "fees",
+  "length_class": "short",
+  "text": "Students with a family income below the prescribed limit can apply for a fee concession before the end of July."
+ },
+ {
+  "id": "fees-08",
+  "title": "Online payment methods",
+  "category": "fees",
+  "length_class": "long",
+  "text": "You can pay by UPI, net banking, debit card or demand draft payable to the college. Keep the transaction reference number until the receipt appears. Payments made after the due date attract a late fee. Fees once paid are adjusted only as per the refund policy. For problems with online payment methods, contact the accounts office between 9 AM and 4 PM. Note: this information applies to the current academic year and may be revised by the college."
+ },
+ {
+  "id": "fees-09",
+  "title": "Fee structure for next year",
+  "category": "fees",
+  "length_class": "short",
+  "text": "The fee structure for the next academic year is announced in June on the website and may include a small revision."
+ },
+ {
+  "id": "fees-10",
+  "title": "Education loan documents",
+  "category": "fees",
+  "length_class": "short",
+  "text": "For an education loan, request a fee structure letter and bonafide certificate from the accounts office."
+ },
+ {
+  "id": "hostel-01",
+  "title": "Hostel allotment",
+  "category": "hostel",
+  "length_class": "short",
+  "text": "Hostel rooms are allotted on a first come first served basis, and the application form is open until the end of October."
+ },
+ {
+  "id": "hostel-02",
+  "title": "Room change request",
+  "category": "hostel",
+  "length_class": "long",
+  "text": "A room change can be requested after 14 weeks of stay by submitting a written request to the warden. The hostel warden's office handles requests during office hours from 9 AM to 4 PM. Residents must carry the hostel identity card at all times. Violations are noted in the hostel register and may lead to a fine. For questions about room change request, meet the warden or use the hostel complaint form. Note: this information applies to the current academic year and may be revised by the college."
+ },
+ {
+  "id": "hostel-03",
+  "title": "Mess timings",
+  "category": "hostel",
+  "length_class": "medium",
+  "text": "The mess serves breakfast from 7:30 AM, lunch from 12:30 PM and dinner from 7:30 PM. Rules are the same for all residents, regardless of year. For questions about mess timings, meet the warden or use the hostel complaint form."
+ },
+ {
+  "id": "hostel-04",
+  "title": "Visitor policy",
+  "category": "hostel",
+  "length_class": "short",
+  "text": "Visitors are allowed in the reception area only, between 10 AM and 4 PM, after entering their details in the register."
+ },
+ {
+  "id": "hostel-05",
+  "title": "Hostel curfew",
+  "category": "hostel",
+  "length_class": "long",
+  "text": "Residents must be inside the hostel by 9:30 PM, and late entry needs prior written permission. The hostel warden's office handles requests during office hours from 10 AM to 5 PM. Violations are noted in the hostel register and may lead to a fine. Residents must carry the hostel identity card at all times. Rules are the same for all residents, regardless of year. Note: this information applies to the current academic year and may be revised by the college."
+ },
+ {
+  "id": "hostel-06",
+  "title": "Laundry service",
+  "category": "hostel",
+  "length_class": "long",
+  "text": "A laundry service operates twice a week, and each resident may submit up to 3 items per visit. The hostel warden's office handles requests during office hours from 10 AM to 4 PM. Residents must carry the hostel identity card at all times. Rules are the same for all residents, regardless of year. For questions about laundry service, meet the warden or use the hostel complaint form. Note: this information applies to the current academic year and may be revised by the college."
+ },
+ {
+  "id": "hostel-07",
+  "title": "Appliances in rooms",
+  "category": "hostel",
+  "length_class": "medium",
+  "text": "Heaters, induction stoves and extension boards are banned, but a laptop and a small fan are allowed. Violations are noted in the hostel register and may lead to a fine. For questions about appliances in rooms, meet the warden or use the hostel complaint form."
+ },
+ {
+  "id": "hostel-08",
+  "title": "Hostel security deposit",
+  "category": "hostel",
+  "length_class": "short",
+  "text": "A refundable security deposit of 200 rupees is collected at admission and returned after the room inspection."
+ },
+ {
+  "id": "hostel-09",
+  "title": "Hostel Wi-Fi",
+  "category": "hostel",
+  "length_class": "medium",
+  "text": "Wi-Fi is available in all hostel blocks and each resident gets one login that works on up to 14 devices. For questions about hostel wi-fi, meet the warden or use the hostel complaint form. The hostel warden's office handles requests during office hours from 9 AM to 5 PM."
+ },
+ {
+  "id": "hostel-10",
+  "title": "Vacating the hostel",
+  "category": "hostel",
+  "length_class": "short",
+  "text": "To vacate the hostel, submit a no dues form and return the room key to the warden's office."
+ },
+ {
+  "id": "library-01",
+  "title": "Library timings",
+  "category": "library",
+  "length_class": "medium",
+  "text": "The central library is open from 8 AM to 8 PM on weekdays and from 9 AM to 2 PM on Saturdays. The central library staff are available at the help desk during opening hours. Policies are reviewed at the start of every academic year."
+ },
+ {
+  "id": "library-02",
+  "title": "Book issue limit",
+  "category": "library",
+  "length_class": "short",
+  "text": "Each student can borrow up to 5 books for 5 days and renew them online once."
+ },
+ {
+  "id": "library-03",
+  "title": "Late return fine",
+  "category": "library",
+  "length_class": "medium",
+  "text": "A fine of 50 rupees per day is charged for every book returned after the due date. For more details on late return fine, ask at the help desk or check the library page on the portal. Silence must be maintained in all reading areas."
+ },
+ {
+  "id": "library-04",
+  "title": "Digital library access",
+  "category": "library",
+  "length_class": "long",
+  "text": "The digital library is available from any device on campus Wi-Fi using your ERP login. The central library staff are available at the help desk during opening hours. Carry your library card or college identity card to use any service. For more details on digital library access, ask at the help desk or check the library page on the portal. Silence must be maintained in all reading areas. Note: this information applies to the current academic year and may be revised by the college."
+ },
+ {
+  "id": "library-05",
+  "title": "Reference section",
+  "category": "library",
+  "length_class": "long",
+  "text": "Reference books and past exam papers are available for reading in the library but cannot be taken out. The central library staff are available at the help desk during opening hours. Silence must be maintained in all reading areas. Policies are reviewed at the start of every academic year. Carry your library card or college identity card to use any service. Note: this information applies to the current academic year and may be revised by the college."
+ },
+ {
+  "id": "library-06",
+  "title": "Lost book procedure",
+  "category": "library",
+  "length_class": "short",
+  "text": "If you lose a book, inform the librarian and either replace it or pay its current price plus a handling fee."
+ },
+ {
+  "id": "library-07",
+  "title": "Reading room rules",
+  "category": "library",
+  "length_class": "medium",
+  "text": "Mobile phones must be on silent in the reading room and seats cannot be reserved with bags. Policies are reviewed at the start of every academic year. Silence must be maintained in all reading areas."
+ },
+ {
+  "id": "library-08",
+  "title": "Inter-library loan",
+  "category": "library",
+  "length_class": "medium",
+  "text": "Books not available in the library can be requested through the inter-library loan service in about 14 working days. For more details on inter-library loan, ask at the help desk or check the library page on the portal. The central library staff are available at the help desk during opening hours."
+ },
+ {
+  "id": "library-09",
+  "title": "Library card",
+  "category": "library",
+  "length_class": "medium",
+  "text": "New students receive a library card within 3 weeks, and a duplicate card costs 250 rupees. Policies are reviewed at the start of every academic year. The central library staff are available at the help desk during opening hours."
+ },
+ {
+  "id": "library-10",
+  "title": "Journals and e-resources",
+  "category": "library",
+  "length_class": "short",
+  "text": "The library subscribes to engineering journals and e-books that can be read online through the portal."
+ },
+ {
+  "id": "placements-01",
+  "title": "Placement eligibility",
+  "category": "placements",
+  "length_class": "medium",
+  "text": "You need at least 75 percent marks and no active backlogs to sit for campus placements. For details on placement eligibility, meet the placement coordinator in the training and placement cell. Dates and company names may change at short notice."
+ },
+ {
+  "id": "placements-02",
+  "title": "Resume workshop",
+  "category": "placements",
+  "length_class": "short",
+  "text": "A resume workshop is held every semester, and students get feedback on their resume from alumni and faculty."
+ },
+ {
+  "id": "placements-03",
+  "title": "Mock interviews",
+  "category": "placements",
+  "length_class": "medium",
+  "text": "Mock interviews with industry volunteers start in July and cover technical and HR rounds. Registered students must attend all training sessions arranged by the training and placement cell. For details on mock interviews, meet the placement coordinator in the training and placement cell."
+ },
+ {
+  "id": "placements-04",
+  "title": "Internship NOC",
+  "category": "placements",
+  "length_class": "medium",
+  "text": "Apply for a no objection certificate at least 10 days before an internship, attaching the offer letter. Dates and company names may change at short notice. For details on internship noc, meet the placement coordinator in the training and placement cell."
+ },
+ {
+  "id": "placements-05",
+  "title": "Campus recruitment drives",
+  "category": "placements",
+  "length_class": "long",
+  "text": "Companies visit the campus from August onwards and the schedule is published on the portal. Registered students must attend all training sessions arranged by the training and placement cell. The training and placement cell sends all updates by email and on the placement portal. Dates and company names may change at short notice. For details on campus recruitment drives, meet the placement coordinator in the training and placement cell. Note: this information applies to the current academic year and may be revised by the college."
+ },
+ {
+  "id": "placements-06",
+  "title": "Offer letter policy",
+  "category": "placements",
+  "length_class": "short",
+  "text": "A student who accepts a job offer through the campus process cannot appear for further drives in the same category."
+ },
+ {
+  "id": "placements-07",
+  "title": "Placement training",
+  "category": "placements",
+  "length_class": "medium",
+  "text": "Aptitude, coding and communication training begins in the third year and attendance is compulsory. Dates and company names may change at short notice. Registered students must attend all training sessions arranged by the training and placement cell."
+ },
+ {
+  "id": "placements-08",
+  "title": "Pre-placement talks",
+  "category": "placements",
+  "length_class": "long",
+  "text": "Companies hold a pre-placement talk before every drive, which students must attend to be shortlisted. The training and placement cell sends all updates by email and on the placement portal. Students are expected to keep their resume updated on the portal. Dates and company names may change at short notice. For details on pre-placement talks, meet the placement coordinator in the training and placement cell. Note: this information applies to the current academic year and may be revised by the college."
+ },
+ {
+  "id": "placements-09",
+  "title": "Higher studies guidance",
+  "category": "placements",
+  "length_class": "medium",
+  "text": "The cell conducts sessions on competitive exams and applications for higher studies abroad and in India. Students are expected to keep their resume updated on the portal. For details on higher studies guidance, meet the placement coordinator in the training and placement cell."
+ },
+ {
+  "id": "placements-10",
+  "title": "Alumni mentoring",
+  "category": "placements",
+  "length_class": "long",
+  "text": "Students can be paired with an alumnus mentor for career advice for one semester. Students are expected to keep their resume updated on the portal. Dates and company names may change at short notice. Registered students must attend all training sessions arranged by the training and placement cell. The training and placement cell sends all updates by email and on the placement portal. Note: this information applies to the current academic year and may be revised by the college."
+ },
+ {
+  "id": "scholarships-01",
+  "title": "Merit scholarship",
+  "category": "scholarships",
+  "length_class": "medium",
+  "text": "Students who score above 65 percent in the previous year can apply for the merit scholarship. To know more about merit scholarship, visit the scholarship cell between 9 AM and 5 PM. Submit all documents in a single file and keep a copy of the acknowledgement."
+ },
+ {
+  "id": "scholarships-02",
+  "title": "Government scholarship",
+  "category": "scholarships",
+  "length_class": "short",
+  "text": "Government scholarships are applied for on the state portal and verified by the scholarship cell before the end of October."
+ },
+ {
+  "id": "scholarships-03",
+  "title": "Scholarship application deadline",
+  "category": "scholarships",
+  "length_class": "medium",
+  "text": "The last date for scholarship applications is announced in November, and no extension is given. To know more about scholarship application deadline, visit the scholarship cell between 9 AM and 4 PM. Late applications are not considered under any circumstance."
+ },
+ {
+  "id": "scholarships-04",
+  "title": "Documents for scholarship",
+  "category": "scholarships",
+  "length_class": "long",
+  "text": "You need an income certificate, caste certificate, bank passbook copy and the previous year's mark sheet. Students must keep their bank account linked to their Aadhaar number. Late applications are not considered under any circumstance. Submit all documents in a single file and keep a copy of the acknowledgement. The scholarship cell verifies applications before sending them to the government portal. Note: this information applies to the current academic year and may be revised by the college."
+ },
+ {
+  "id": "scholarships-05",
+  "title": "Scholarship renewal",
+  "category": "scholarships",
+  "length_class": "short",
+  "text": "Scholarships are renewed every year if the student has passed all subjects and has the required attendance."
+ },
+ {
+  "id": "scholarships-06",
+  "title": "Income certificate",
+  "category": "scholarships",
+  "length_class": "medium",
+  "text": "The income certificate must be issued by the competent authority within the last 10 months. Late applications are not considered under any circumstance. Submit all documents in a single file and keep a copy of the acknowledgement."
+ },
+ {
+  "id": "scholarships-07",
+  "title": "Sports quota scholarship",
+  "category": "scholarships",
+  "length_class": "medium",
+  "text": "Students with state or national level sports achievements can apply with certificates before September. Submit all documents in a single file and keep a copy of the acknowledgement. Late applications are not considered under any circumstance."
+ },
+ {
+  "id": "scholarships-08",
+  "title": "Scholarship disbursement",
+  "category": "scholarships",
+  "length_class": "medium",
+  "text": "Scholarship money is credited directly to the student's bank account in about 45 days after approval. To know more about scholarship disbursement, visit the scholarship cell between 10 AM and 4 PM. Late applications are not considered under any circumstance."
+ },
+ {
+  "id": "scholarships-09",
+  "title": "Scholarship for girl students",
+  "category": "scholarships",
+  "length_class": "medium",
+  "text": "Special scholarships are available for girl students, and the application follows the same process. The scholarship cell verifies applications before sending them to the government portal. To know more about scholarship for girl students, visit the scholarship cell between 10 AM and 4 PM."
+ },
+ {
+  "id": "scholarships-10",
+  "title": "Tuition waiver scheme",
+  "category": "scholarships",
+  "length_class": "long",
+  "text": "A tuition waiver is available for a few meritorious students and is decided by a committee in November. Submit all documents in a single file and keep a copy of the acknowledgement. The scholarship cell verifies applications before sending them to the government portal. To know more about tuition waiver scheme, visit the scholarship cell between 9 AM and 4 PM. Late applications are not considered under any circumstance. Note: this information applies to the current academic year and may be revised by the college."
+ },
+ {
+  "id": "transport-01",
+  "title": "College bus pass",
+  "category": "transport",
+  "length_class": "medium",
+  "text": "The annual bus pass costs 250 rupees and is issued at the transport office with a photograph and your college ID card. For queries about college bus pass, contact the transport office or the transport coordinator. Complaints about drivers or timings can be filed at the transport office."
+ },
+ {
+  "id": "transport-02",
+  "title": "Bus routes and timings",
+  "category": "transport",
+  "length_class": "long",
+  "text": "Buses run from major railway stations and suburbs and reach the campus by 8:30 AM, leaving at 5:30 PM. The transport office issues passes between 9 AM and 4 PM on working days. Complaints about drivers or timings can be filed at the transport office. Bus timings may change during exams and holidays, so watch the notice board. For queries about bus routes and timings, contact the transport office or the transport coordinator. Note: this information applies to the current academic year and may be revised by the college."
+ },
+ {
+  "id": "transport-03",
+  "title": "Bus pass renewal",
+  "category": "transport",
+  "length_class": "medium",
+  "text": "Bus passes must be renewed every year in June, and the old pass has to be returned. For queries about bus pass renewal, contact the transport office or the transport coordinator. The transport office issues passes between 9 AM and 4 PM on working days."
+ },
+ {
+  "id": "transport-04",
+  "title": "Lost bus pass",
+  "category": "transport",
+  "length_class": "short",
+  "text": "If your bus pass is lost, file an application with an affidavit and pay 200 rupees for a duplicate."
+ },
+ {
+  "id": "transport-05",
+  "title": "Parking permit",
+  "category": "transport",
+  "length_class": "long",
+  "text": "Students who bring two wheelers must register the vehicle and collect a parking permit from the transport office. Carry the pass whenever you travel in a college bus. Bus timings may change during exams and holidays, so watch the notice board. Complaints about drivers or timings can be filed at the transport office. The transport office issues passes between 9 AM and 5 PM on working days. Note: this information applies to the current academic year and may be revised by the college."
+ },
+ {
+  "id": "transport-06",
+  "title": "Cycle stand",
+  "category": "transport",
+  "length_class": "medium",
+  "text": "Cycles can be parked free of charge in the covered stand near the main gate. Complaints about drivers or timings can be filed at the transport office. For queries about cycle stand, contact the transport office or the transport coordinator."
+ },
+ {
+  "id": "transport-07",
+  "title": "Train concession form",
+  "category": "transport",
+  "length_class": "long",
+  "text": "The railway concession form is signed by the transport office within 7 working days of the request. Complaints about drivers or timings can be filed at the transport office. Carry the pass whenever you travel in a college bus. Bus timings may change during exams and holidays, so watch the notice board. The transport office issues passes between 10 AM and 4 PM on working days. Note: this information applies to the current academic year and may be revised by the college."
+ },
+ {
+  "id": "transport-08",
+  "title": "Shuttle from the station",
+  "category": "transport",
+  "length_class": "long",
+  "text": "A free shuttle runs between the nearest railway station and the campus every 55 minutes in the morning. For queries about shuttle from the station, contact the transport office or the transport coordinator. Complaints about drivers or timings can be filed at the transport office. Carry the pass whenever you travel in a college bus. Bus timings may change during exams and holidays, so watch the notice board. Note: this information applies to the current academic year and may be revised by the college."
+ },
+ {
+  "id": "transport-09",
+  "title": "Transport fee",
+  "category": "transport",
+  "length_class": "medium",
+  "text": "The transport fee is paid once a year and is separate from the tuition fee. Carry the pass whenever you travel in a college bus. Bus timings may change during exams and holidays, so watch the notice board."
+ },
+ {
+  "id": "transport-10",
+  "title": "Late bus complaint",
+  "category": "transport",
+  "length_class": "short",
+  "text": "Report a late or missing bus to the transport office the same day with the route number and time."
+ },
+ {
+  "id": "it_support-01",
+  "title": "Wi-Fi login",
+  "category": "it_support",
+  "length_class": "medium",
+  "text": "Connect to the campus Wi-Fi with your enrolment number and ERP password on the first day. Keep a screenshot of the error when you contact the IT help desk. For issues with wi-fi login, raise a ticket at the IT help desk with your enrolment number."
+ },
+ {
+  "id": "it_support-02",
+  "title": "Password reset",
+  "category": "it_support",
+  "length_class": "short",
+  "text": "To reset your password, use the forgot password link on the ERP login page and verify with your registered mobile number."
+ },
+ {
+  "id": "it_support-03",
+  "title": "College email setup",
+  "category": "it_support",
+  "length_class": "short",
+  "text": "Your college email is created within 7 days of admission and works with the standard mail apps."
+ },
+ {
+  "id": "it_support-04",
+  "title": "ERP portal access",
+  "category": "it_support",
+  "length_class": "short",
+  "text": "The ERP portal shows attendance, marks and fee receipts, and you log in with your enrolment number."
+ },
+ {
+  "id": "it_support-05",
+  "title": "Lab software installation",
+  "category": "it_support",
+  "length_class": "short",
+  "text": "Software needed for a course is installed on lab computers by the IT help desk after the faculty submits a request."
+ },
+ {
+  "id": "it_support-06",
+  "title": "Printing and scanning",
+  "category": "it_support",
+  "length_class": "short",
+  "text": "Printers and scanners are available in the computer centre, and printing costs 7 rupees per page."
+ },
+ {
+  "id": "it_support-07",
+  "title": "Faulty computer report",
+  "category": "it_support",
+  "length_class": "short",
+  "text": "Report a faulty lab computer by raising a ticket with the system number written on the machine."
+ },
+ {
+  "id": "it_support-08",
+  "title": "VPN for remote access",
+  "category": "it_support",
+  "length_class": "short",
+  "text": "A VPN gives access to the digital library and lab servers from home and is requested through the help desk."
+ },
+ {
+  "id": "it_support-09",
+  "title": "Online classes platform",
+  "category": "it_support",
+  "length_class": "medium",
+  "text": "Online classes run on the college platform and recordings are kept for 55 days. Keep a screenshot of the error when you contact the IT help desk. The IT help desk works from 9 AM to 5 PM and answers tickets raised on the portal."
+ },
+ {
+  "id": "it_support-10",
+  "title": "Project server access",
+  "category": "it_support",
+  "length_class": "short",
+  "text": "Final year students can request space on the project server by submitting a form signed by the guide."
+ },
+ {
+  "id": "events-01",
+  "title": "Technical festival",
+  "category": "events",
+  "length_class": "medium",
+  "text": "The annual technical festival is held in February with coding contests, workshops and project exhibitions. Volunteers get activity points that count towards the final grade card. For more on technical festival, speak to the student activity council or the faculty coordinator."
+ },
+ {
+  "id": "events-02",
+  "title": "Cultural festival",
+  "category": "events",
+  "length_class": "long",
+  "text": "The cultural festival takes place in March with music, dance, drama and food stalls. Participation certificates are issued within 14 weeks of the event. Dates are decided at the start of the academic year. Volunteers get activity points that count towards the final grade card. The student activity council announces details on the notice board and the student groups. Note: this information applies to the current academic year and may be revised by the college."
+ },
+ {
+  "id": "events-03",
+  "title": "Sports day",
+  "category": "events",
+  "length_class": "short",
+  "text": "Sports day is held in October, and students register for events with their class representative."
+ },
+ {
+  "id": "events-04",
+  "title": "Club recruitment",
+  "category": "events",
+  "length_class": "short",
+  "text": "Technical, cultural and sports clubs recruit new members in the first month of the academic year."
+ },
+ {
+  "id": "events-05",
+  "title": "Hackathon registration",
+  "category": "events",
+  "length_class": "long",
+  "text": "Hackathon registration is open to teams of up to 7 members and closes 7 days before the event. Dates are decided at the start of the academic year. Participation certificates are issued within 7 weeks of the event. Volunteers get activity points that count towards the final grade card. The student activity council announces details on the notice board and the student groups. Note: this information applies to the current academic year and may be revised by the college."
+ },
+ {
+  "id": "events-06",
+  "title": "Guest lectures",
+  "category": "events",
+  "length_class": "short",
+  "text": "Guest lectures by industry experts are scheduled monthly, and attendance is recorded for activity points."
+ },
+ {
+  "id": "events-07",
+  "title": "Event volunteer registration",
+  "category": "events",
+  "length_class": "short",
+  "text": "To volunteer, fill the form on the portal and attend the briefing session held a week before the event."
+ },
+ {
+  "id": "events-08",
+  "title": "Annual day",
+  "category": "events",
+  "length_class": "short",
+  "text": "Annual day celebrates student achievements and is held in the main auditorium with parents invited."
+ },
+ {
+  "id": "events-09",
+  "title": "Alumni meet",
+  "category": "events",
+  "length_class": "short",
+  "text": "The alumni meet is held every August and gives students a chance to network with graduates."
+ },
+ {
+  "id": "events-10",
+  "title": "Workshop certificates",
+  "category": "events",
+  "length_class": "long",
+  "text": "Workshop certificates are issued after full attendance and are shared by email within 14 weeks. Participation certificates are issued within 14 weeks of the event. Volunteers get activity points that count towards the final grade card. For more on workshop certificates, speak to the student activity council or the faculty coordinator. Dates are decided at the start of the academic year. Note: this information applies to the current academic year and may be revised by the college."
+ }
+]

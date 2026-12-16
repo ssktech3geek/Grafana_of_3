@@ -1,0 +1,22 @@
+apiVersion: 1
+# Every alert goes to the healer. The healer repairs, verifies, and relays to Discord/Slack when configured.
+# $HEALER_TOKEN is expanded by Grafana from the lgtm container's environment (set in docker-compose.yml).
+contactPoints:
+  - orgId: 1
+    name: flight-recorder-healer
+    receivers:
+      - uid: fr-healer-webhook
+        type: webhook
+        settings:
+          url: http://healer:9000/grafana/alerts
+          httpMethod: POST
+          authorization_scheme: Bearer
+          authorization_credentials: $HEALER_TOKEN
+        disableResolveMessage: false
+policies:
+  - orgId: 1
+    receiver: flight-recorder-healer
+    group_by: ['alertname']
+    group_wait: 5s
+    group_interval: 30s
+    repeat_interval: 5m

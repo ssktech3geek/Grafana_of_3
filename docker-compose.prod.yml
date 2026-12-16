@@ -1,0 +1,106 @@
+# Production / public hosting: ONE entry point (Caddy). Nothing else is published to the internet.
+#   docker compose -f docker-compose.prod.yml --env-file .env.prod up -d --build
+services:
+  caddy:
+    image: caddy:2
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-:80}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./web:/srv/web:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - app
+      - healer
+      - lgtm
+    restart: unless-stopped
+
+  lgtm:
+    image: ${LGTM_IMAGE:-grafana/otel-lgtm:latest}
+    expose:
+      - "3000"
+      - "4317"
+      - "4318"
+    environment:
+      HEALER_TOKEN: ${HEALER_TOKEN:?set HEALER_TOKEN in .env.prod}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?set GRAFANA_ADMIN_PASSWORD in .env.prod}
+      GF_SERVER_ROOT_URL: ${PUBLIC_URL:?set PUBLIC_URL in .env.prod}/grafana/
+      GF_SERVER_SERVE_FROM_SUB_PATH: "true"
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_USERS_VIEWERS_CAN_EDIT: "true"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_SECURITY_ALLOW_EMBEDDING: "true"
+    volumes:
+      - ./grafana/provisioning/datasources/flight-recorder.yaml:/otel-lgtm/grafana/conf/provisioning/datasources/flight-recorder.yaml:ro
+      - ./grafana/provisioning/dashboards/provider.yaml:/otel-lgtm/grafana/conf/provisioning/dashboards/flight-recorder.yaml:ro
+      - ./grafana/provisioning/dashboards/json:/otel-lgtm/flight-recorder-dashboards:ro
+      - ./grafana/provisioning/alerting/alerts-cost.yaml:/otel-lgtm/grafana/conf/provisioning/alerting/alerts-cost.yaml:ro
+      - ./grafana/provisioning/alerting/alerts-health.yaml:/otel-lgtm/grafana/conf/provisioning/alerting/alerts-health.yaml:ro
+      - ./grafana/provisioning/alerting/contact-points.yaml:/otel-lgtm/grafana/conf/provisioning/alerting/contact-points.yaml:ro
+      - lgtm-data:/data
+    restart: unless-stopped
+
+  app:
+    build: .
+    env_file: .env.prod
+    environment:
+      OTLP_ENDPOINT: http://lgtm:4318
+      CHROMA_PATH: /data/chroma
+      GRAFANA_URL: http://lgtm:3000/grafana
+      GRAFANA_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD}
+    expose:
+      - "8000"
+    volumes:
+      - app-data:/data
+      - chroma-cache:/root/.cache/chroma
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      - lgtm
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/health', timeout=5)"]
+      interval: 10s
+      timeout: 6s
+      retries: 30
+      start_period: 120s
+    restart: unless-stopped
+
+  healer:
+    build: .
+    command: ["uvicorn", "healer.main:app", "--host", "0.0.0.0", "--port", "9000"]
+    env_file: .env.prod
+    environment:
+      PROM_URL: http://lgtm:9090
+      TEMPO_URL: http://lgtm:3200
+      GRAFANA_URL: http://lgtm:3000/grafana
+      GRAFANA_PASSWORD: ${GRAFANA_ADMIN_PASSWORD}
+      GRAFANA_PUBLIC_URL: ${PUBLIC_URL}/grafana
+      APP_URL: http://app:8000
+      OTLP_ENDPOINT: http://lgtm:4318
+    expose:
+      - "9000"
+    depends_on:
+      - lgtm
+      - app
+    restart: unless-stopped
+
+  loadgen:   # gentle background traffic so the public dashboards are never empty
+    build: .
+    command: ["python", "loadgen/loadgen.py", "--base-url", "http://app:8000", "--scenario", "normal", "--duration", "0", "--rps", "0.7"]
+    env_file: .env.prod
+    depends_on:
+      app:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  caddy-data:
+  caddy-config:
+  lgtm-data:
+  app-data:
+  chroma-cache:

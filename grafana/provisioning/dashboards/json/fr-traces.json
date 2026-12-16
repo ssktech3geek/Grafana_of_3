@@ -1,0 +1,118 @@
+{
+ "uid": "fr-traces",
+ "title": "LLM Flight Recorder: Traces",
+ "tags": [
+  "flight-recorder"
+ ],
+ "timezone": "browser",
+ "schemaVersion": 39,
+ "version": 1,
+ "editable": true,
+ "refresh": "30s",
+ "time": {
+  "from": "now-30m",
+  "to": "now"
+ },
+ "links": [
+  {
+   "title": "Flight Recorder views",
+   "type": "dashboards",
+   "tags": [
+    "flight-recorder"
+   ],
+   "asDropdown": false,
+   "includeVars": false,
+   "keepTime": true,
+   "icon": "external link"
+  }
+ ],
+ "templating": {
+  "list": [
+   {
+    "name": "trace_id",
+    "label": "Trace ID",
+    "type": "textbox",
+    "query": "",
+    "current": {
+     "text": "",
+     "value": ""
+    },
+    "options": [
+     {
+      "selected": true,
+      "text": "",
+      "value": ""
+     }
+    ]
+   }
+  ]
+ },
+ "annotations": {
+  "list": [
+   {
+    "name": "Chaos injected",
+    "enable": true,
+    "iconColor": "orange",
+    "datasource": {
+     "type": "grafana",
+     "uid": "-- Grafana --"
+    },
+    "target": {
+     "type": "tags",
+     "limit": 100,
+     "matchAny": false,
+     "tags": [
+      "chaos"
+     ]
+    }
+   },
+   {
+    "name": "Alerts fired",
+    "enable": true,
+    "iconColor": "blue",
+    "datasource": {
+     "type": "grafana",
+     "uid": "-- Grafana --"
+    },
+    "target": {
+     "type": "tags",
+     "limit": 100,
+     "matchAny": false,
+     "tags": [
+      "alert"
+     ]
+    }
+   },
+   {
+    "name": "Healer actions",
+    "enable": true,
+    "iconColor": "purple",
+    "datasource": {
+     "type": "grafana",
+     "uid": "-- Grafana --"
+    },
+    "target": {
+     "type": "tags",
+     "limit": 100,
+     "matchAny": false,
+     "tags": [
+      "healer"
+     ]
+    }
+   }
+  ]
+ },
+ "panels": [
+  {"id":1,"type":"row","title":"Find a trace","collapsed":false,"panels":[],"gridPos":{"h":1,"w":24,"x":0,"y":0}},
+  {"id":2,"title":"Trace by ID (type it in the Trace ID box above)","type":"traces","datasource":{"type":"tempo","uid":"fr-tempo"},"gridPos":{"x":0,"y":1,"w":24,"h":10},"targets":[{"datasource":{"type":"tempo","uid":"fr-tempo"},"queryType":"traceql","refId":"A","query":"${trace_id}"}],"fieldConfig":{"defaults":{},"overrides":[]},"options":{}},
+  {"id":3,"type":"row","title":"Recent and problem traces","collapsed":false,"panels":[],"gridPos":{"h":1,"w":24,"x":0,"y":11}},
+  {"id":4,"title":"Recent requests","type":"table","datasource":{"type":"tempo","uid":"fr-tempo"},"gridPos":{"x":0,"y":12,"w":12,"h":8},"targets":[{"datasource":{"type":"tempo","uid":"fr-tempo"},"queryType":"traceql","refId":"A","limit":15,"tableType":"traces","query":"{ resource.service.name = \"llm-flight-recorder\" && name = \"rag.ask\" }"}],"fieldConfig":{"defaults":{},"overrides":[]},"options":{}},
+  {"id":5,"title":"Failed requests","type":"table","datasource":{"type":"tempo","uid":"fr-tempo"},"gridPos":{"x":12,"y":12,"w":12,"h":8},"targets":[{"datasource":{"type":"tempo","uid":"fr-tempo"},"queryType":"traceql","refId":"A","limit":15,"tableType":"traces","query":"{ resource.service.name = \"llm-flight-recorder\" && name = \"rag.ask\" && status = error }"}],"fieldConfig":{"defaults":{},"overrides":[]},"options":{}},
+  {"id":6,"title":"Slow requests (>3s)","type":"table","datasource":{"type":"tempo","uid":"fr-tempo"},"gridPos":{"x":0,"y":20,"w":12,"h":8},"targets":[{"datasource":{"type":"tempo","uid":"fr-tempo"},"queryType":"traceql","refId":"A","limit":15,"tableType":"traces","query":"{ resource.service.name = \"llm-flight-recorder\" && name = \"rag.ask\" && duration > 3s }"}],"fieldConfig":{"defaults":{},"overrides":[]},"options":{}},
+  {"id":7,"title":"Low faithfulness (judge < 0.5)","type":"table","datasource":{"type":"tempo","uid":"fr-tempo"},"gridPos":{"x":12,"y":20,"w":12,"h":8},"targets":[{"datasource":{"type":"tempo","uid":"fr-tempo"},"queryType":"traceql","refId":"A","limit":15,"tableType":"traces","query":"{ resource.service.name = \"llm-flight-recorder\" && name = \"rag.judge\" && span.judge.faithfulness < 0.5 }"}],"fieldConfig":{"defaults":{},"overrides":[]},"options":{}},
+  {"id":8,"title":"Runaway loops (iteration > 2)","type":"table","datasource":{"type":"tempo","uid":"fr-tempo"},"gridPos":{"x":0,"y":28,"w":12,"h":8},"targets":[{"datasource":{"type":"tempo","uid":"fr-tempo"},"queryType":"traceql","refId":"A","limit":15,"tableType":"traces","query":"{ resource.service.name = \"llm-flight-recorder\" && name = \"rag.generation\" && span.rag.loop.iteration > 2 }"}],"fieldConfig":{"defaults":{},"overrides":[]},"options":{}},
+  {"id":9,"title":"Empty retrieval","type":"table","datasource":{"type":"tempo","uid":"fr-tempo"},"gridPos":{"x":12,"y":28,"w":12,"h":8},"targets":[{"datasource":{"type":"tempo","uid":"fr-tempo"},"queryType":"traceql","refId":"A","limit":15,"tableType":"traces","query":"{ resource.service.name = \"llm-flight-recorder\" && name = \"rag.retrieval\" && span.rag.empty_retrieval = true }"}],"fieldConfig":{"defaults":{},"overrides":[]},"options":{}},
+  {"id":10,"title":"Bad-retrieval answers","type":"table","datasource":{"type":"tempo","uid":"fr-tempo"},"gridPos":{"x":0,"y":36,"w":12,"h":8},"targets":[{"datasource":{"type":"tempo","uid":"fr-tempo"},"queryType":"traceql","refId":"A","limit":15,"tableType":"traces","query":"{ resource.service.name = \"llm-flight-recorder\" && name = \"rag.ask\" && span.rag.bad_retrieval = true }"}],"fieldConfig":{"defaults":{},"overrides":[]},"options":{}},
+  {"id":11,"title":"Injection passed","type":"table","datasource":{"type":"tempo","uid":"fr-tempo"},"gridPos":{"x":12,"y":36,"w":12,"h":8},"targets":[{"datasource":{"type":"tempo","uid":"fr-tempo"},"queryType":"traceql","refId":"A","limit":15,"tableType":"traces","query":"{ resource.service.name = \"llm-flight-recorder\" && name = \"rag.ask\" && span.security.action = \"passed\" }"}],"fieldConfig":{"defaults":{},"overrides":[]},"options":{}}
+ ]
+}

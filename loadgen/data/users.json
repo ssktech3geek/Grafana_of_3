@@ -1,0 +1,302 @@
+[
+ {
+  "user_id": "stu-001",
+  "tier": "light",
+  "weight": 1,
+  "favourite_categories": [
+   "exams",
+   "library"
+  ],
+  "patience": 0.78
+ },
+ {
+  "user_id": "stu-002",
+  "tier": "medium",
+  "weight": 4,
+  "favourite_categories": [
+   "fees",
+   "exams"
+  ],
+  "patience": 0.62
+ },
+ {
+  "user_id": "stu-003",
+  "tier": "light",
+  "weight": 1,
+  "favourite_categories": [
+   "scholarships",
+   "events"
+  ],
+  "patience": 0.7
+ },
+ {
+  "user_id": "stu-004",
+  "tier": "light",
+  "weight": 1,
+  "favourite_categories": [
+   "fees",
+   "placements"
+  ],
+  "patience": 0.97
+ },
+ {
+  "user_id": "stu-005",
+  "tier": "light",
+  "weight": 1,
+  "favourite_categories": [
+   "placements",
+   "hostel"
+  ],
+  "patience": 0.91
+ },
+ {
+  "user_id": "stu-006",
+  "tier": "light",
+  "weight": 1,
+  "favourite_categories": [
+   "transport",
+   "it_support"
+  ],
+  "patience": 0.79
+ },
+ {
+  "user_id": "stu-007",
+  "tier": "medium",
+  "weight": 4,
+  "favourite_categories": [
+   "library",
+   "transport"
+  ],
+  "patience": 0.61
+ },
+ {
+  "user_id": "stu-008",
+  "tier": "light",
+  "weight": 1,
+  "favourite_categories": [
+   "scholarships",
+   "it_support"
+  ],
+  "patience": 0.78
+ },
+ {
+  "user_id": "stu-009",
+  "tier": "heavy",
+  "weight": 10,
+  "favourite_categories": [
+   "hostel",
+   "events"
+  ],
+  "patience": 0.83
+ },
+ {
+  "user_id": "stu-010",
+  "tier": "heavy",
+  "weight": 10,
+  "favourite_categories": [
+   "admissions",
+   "events"
+  ],
+  "patience": 0.71
+ },
+ {
+  "user_id": "stu-011",
+  "tier": "medium",
+  "weight": 4,
+  "favourite_categories": [
+   "events",
+   "transport"
+  ],
+  "patience": 0.71
+ },
+ {
+  "user_id": "stu-012",
+  "tier": "light",
+  "weight": 1,
+  "favourite_categories": [
+   "admissions",
+   "exams"
+  ],
+  "patience": 0.77
+ },
+ {
+  "user_id": "stu-013",
+  "tier": "light",
+  "weight": 1,
+  "favourite_categories": [
+   "library",
+   "placements"
+  ],
+  "patience": 0.91
+ },
+ {
+  "user_id": "stu-014",
+  "tier": "light",
+  "weight": 1,
+  "favourite_categories": [
+   "placements",
+   "admissions"
+  ],
+  "patience": 0.76
+ },
+ {
+  "user_id": "stu-015",
+  "tier": "light",
+  "weight": 1,
+  "favourite_categories": [
+   "events",
+   "it_support"
+  ],
+  "patience": 0.68
+ },
+ {
+  "user_id": "stu-016",
+  "tier": "medium",
+  "weight": 4,
+  "favourite_categories": [
+   "it_support",
+   "library"
+  ],
+  "patience": 0.63
+ },
+ {
+  "user_id": "stu-017",
+  "tier": "light",
+  "weight": 1,
+  "favourite_categories": [
+   "it_support",
+   "transport"
+  ],
+  "patience": 0.91
+ },
+ {
+  "user_id": "stu-018",
+  "tier": "light",
+  "weight": 1,
+  "favourite_categories": [
+   "library",
+   "exams"
+  ],
+  "patience": 0.65
+ },
+ {
+  "user_id": "stu-019",
+  "tier": "light",
+  "weight": 1,
+  "favourite_categories": [
+   "exams",
+   "scholarships"
+  ],
+  "patience": 0.75
+ },
+ {
+  "user_id": "stu-020",
+  "tier": "light",
+  "weight": 1,
+  "favourite_categories": [
+   "placements",
+   "it_support"
+  ],
+  "patience": 0.98
+ },
+ {
+  "user_id": "stu-021",
+  "tier": "light",
+  "weight": 1,
+  "favourite_categories": [
+   "fees",
+   "hostel"
+  ],
+  "patience": 0.84
+ },
+ {
+  "user_id": "stu-022",
+  "tier": "light",
+  "weight": 1,
+  "favourite_categories": [
+   "scholarships",
+   "it_support"
+  ],
+  "patience": 0.62
+ },
+ {
+  "user_id": "stu-023",
+  "tier": "medium",
+  "weight": 4,
+  "favourite_categories": [
+   "admissions",
+   "fees"
+  ],
+  "patience": 0.89
+ },
+ {
+  "user_id": "stu-024",
+  "tier": "light",
+  "weight": 1,
+  "favourite_categories": [
+   "transport",
+   "it_support"
+  ],
+  "patience": 0.78
+ },
+ {
+  "user_id": "stu-025",
+  "tier": "light",
+  "weight": 1,
+  "favourite_categories": [
+   "events",
+   "it_support"
+  ],
+  "patience": 0.66
+ },
+ {
+  "user_id": "stu-026",
+  "tier": "medium",
+  "weight": 4,
+  "favourite_categories": [
+   "events",
+   "placements"
+  ],
+  "patience": 0.67
+ },
+ {
+  "user_id": "stu-027",
+  "tier": "heavy",
+  "weight": 10,
+  "favourite_categories": [
+   "events",
+   "library"
+  ],
+  "patience": 0.84
+ },
+ {
+  "user_id": "stu-028",
+  "tier": "light",
+  "weight": 1,
+  "favourite_categories": [
+   "it_support",
+   "events"
+  ],
+  "patience": 0.81
+ },
+ {
+  "user_id": "stu-029",
+  "tier": "light",
+  "weight": 1,
+  "favourite_categories": [
+   "events",
+   "library"
+  ],
+  "patience": 0.79
+ },
+ {
+  "user_id": "stu-030",
+  "tier": "medium",
+  "weight": 4,
+  "favourite_categories": [
+   "admissions",
+   "placements"
+  ],
+  "patience": 0.73
+ }
+]

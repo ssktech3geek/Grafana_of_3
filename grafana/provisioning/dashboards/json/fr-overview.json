@@ -1,0 +1,190 @@
+{
+ "uid": "fr-overview",
+ "title": "LLM Flight Recorder: Overview",
+ "tags": [
+  "flight-recorder"
+ ],
+ "timezone": "browser",
+ "schemaVersion": 39,
+ "version": 1,
+ "editable": true,
+ "refresh": "5s",
+ "time": {
+  "from": "now-30m",
+  "to": "now"
+ },
+ "links": [
+  {
+   "title": "Flight Recorder views",
+   "type": "dashboards",
+   "tags": [
+    "flight-recorder"
+   ],
+   "asDropdown": false,
+   "includeVars": false,
+   "keepTime": true,
+   "icon": "external link"
+  }
+ ],
+ "templating": {
+  "list": [
+   {
+    "name": "prompt_version",
+    "label": "prompt_version",
+    "type": "query",
+    "datasource": {
+     "type": "prometheus",
+     "uid": "fr-prometheus"
+    },
+    "query": "label_values(llm_requests_total, prompt_version)",
+    "definition": "label_values(llm_requests_total, prompt_version)",
+    "refresh": 2,
+    "includeAll": true,
+    "multi": true,
+    "allValue": ".*",
+    "current": {
+     "text": "All",
+     "value": "$__all"
+    },
+    "sort": 1
+   },
+   {
+    "name": "model",
+    "label": "model",
+    "type": "query",
+    "datasource": {
+     "type": "prometheus",
+     "uid": "fr-prometheus"
+    },
+    "query": "label_values(llm_requests_total, model)",
+    "definition": "label_values(llm_requests_total, model)",
+    "refresh": 2,
+    "includeAll": true,
+    "multi": true,
+    "allValue": ".*",
+    "current": {
+     "text": "All",
+     "value": "$__all"
+    },
+    "sort": 1
+   },
+   {
+    "name": "feature",
+    "label": "feature",
+    "type": "query",
+    "datasource": {
+     "type": "prometheus",
+     "uid": "fr-prometheus"
+    },
+    "query": "label_values(llm_requests_total, feature)",
+    "definition": "label_values(llm_requests_total, feature)",
+    "refresh": 2,
+    "includeAll": true,
+    "multi": true,
+    "allValue": ".*",
+    "current": {
+     "text": "All",
+     "value": "$__all"
+    },
+    "sort": 1
+   },
+   {
+    "name": "user_id",
+    "label": "user_id",
+    "type": "query",
+    "datasource": {
+     "type": "prometheus",
+     "uid": "fr-prometheus"
+    },
+    "query": "label_values(llm_requests_total, user_id)",
+    "definition": "label_values(llm_requests_total, user_id)",
+    "refresh": 2,
+    "includeAll": true,
+    "multi": true,
+    "allValue": ".*",
+    "current": {
+     "text": "All",
+     "value": "$__all"
+    },
+    "sort": 1
+   }
+  ]
+ },
+ "annotations": {
+  "list": [
+   {
+    "name": "Chaos injected",
+    "enable": true,
+    "iconColor": "orange",
+    "datasource": {
+     "type": "grafana",
+     "uid": "-- Grafana --"
+    },
+    "target": {
+     "type": "tags",
+     "limit": 100,
+     "matchAny": false,
+     "tags": [
+      "chaos"
+     ]
+    }
+   },
+   {
+    "name": "Alerts fired",
+    "enable": true,
+    "iconColor": "blue",
+    "datasource": {
+     "type": "grafana",
+     "uid": "-- Grafana --"
+    },
+    "target": {
+     "type": "tags",
+     "limit": 100,
+     "matchAny": false,
+     "tags": [
+      "alert"
+     ]
+    }
+   },
+   {
+    "name": "Healer actions",
+    "enable": true,
+    "iconColor": "purple",
+    "datasource": {
+     "type": "grafana",
+     "uid": "-- Grafana --"
+    },
+    "target": {
+     "type": "tags",
+     "limit": 100,
+     "matchAny": false,
+     "tags": [
+      "healer"
+     ]
+    }
+   }
+  ]
+ },
+ "panels": [
+  {"id":1,"type":"row","title":"Health at a glance","collapsed":false,"panels":[],"gridPos":{"h":1,"w":24,"x":0,"y":0}},
+  {"id":2,"title":"Requests / min","type":"stat","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":0,"y":1,"w":4,"h":4},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"sum(rate(llm_requests_total{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\",user_id=~\"$user_id\"}[1m]))*60","legendFormat":"__auto","refId":"A"}],"fieldConfig":{"defaults":{"unit":"none","decimals":1},"overrides":[]},"options":{"reduceOptions":{"calcs":["lastNotNull"]},"colorMode":"value"}},
+  {"id":3,"title":"Error rate","type":"stat","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":4,"y":1,"w":4,"h":4},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"100*(sum(rate(llm_requests_total{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\",user_id=~\"$user_id\",status=\"error\"}[1m])) or vector(0))/sum(rate(llm_requests_total{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\",user_id=~\"$user_id\"}[1m]))","legendFormat":"__auto","refId":"A"}],"fieldConfig":{"defaults":{"unit":"percent","decimals":1,"thresholds":{"mode":"absolute","steps":[{"color":"green","value":null},{"color":"orange","value":5},{"color":"red","value":20}]},"color":{"mode":"thresholds"}},"overrides":[]},"options":{"reduceOptions":{"calcs":["lastNotNull"]},"colorMode":"value"}},
+  {"id":4,"title":"p95 latency","type":"stat","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":8,"y":1,"w":4,"h":4},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"histogram_quantile(0.95, sum by (le)(rate(llm_request_duration_seconds_bucket{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\",user_id=~\"$user_id\"}[1m])))","legendFormat":"__auto","refId":"A"}],"fieldConfig":{"defaults":{"unit":"s","decimals":2,"thresholds":{"mode":"absolute","steps":[{"color":"green","value":null},{"color":"orange","value":3},{"color":"red","value":5}]},"color":{"mode":"thresholds"}},"overrides":[]},"options":{"reduceOptions":{"calcs":["lastNotNull"]},"colorMode":"value"}},
+  {"id":5,"title":"TTFT p95 (streaming)","type":"stat","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":12,"y":1,"w":4,"h":4},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"histogram_quantile(0.95, sum by (le)(rate(llm_ttft_seconds_bucket{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\",user_id=~\"$user_id\"}[1m])))","legendFormat":"__auto","refId":"A"}],"fieldConfig":{"defaults":{"unit":"s","decimals":2},"overrides":[]},"options":{"reduceOptions":{"calcs":["lastNotNull"]},"colorMode":"value"}},
+  {"id":6,"title":"Output tokens / sec","type":"stat","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":16,"y":1,"w":4,"h":4},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"sum(rate(llm_output_tokens_per_second_sum{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\",user_id=~\"$user_id\"}[1m]))/sum(rate(llm_output_tokens_per_second_count{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\",user_id=~\"$user_id\"}[1m]))","legendFormat":"__auto","refId":"A"}],"fieldConfig":{"defaults":{"unit":"none","decimals":0},"overrides":[]},"options":{"reduceOptions":{"calcs":["lastNotNull"]},"colorMode":"value"}},
+  {"id":7,"title":"Active healer overrides","type":"stat","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":20,"y":1,"w":4,"h":4},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"max(llm_overrides_active) or vector(0)","legendFormat":"__auto","refId":"A"}],"fieldConfig":{"defaults":{"unit":"none","thresholds":{"mode":"absolute","steps":[{"color":"green","value":null},{"color":"purple","value":1}]},"color":{"mode":"thresholds"}},"overrides":[]},"options":{"reduceOptions":{"calcs":["lastNotNull"]},"colorMode":"value"}},
+  {"id":8,"type":"row","title":"Traffic and latency","collapsed":false,"panels":[],"gridPos":{"h":1,"w":24,"x":0,"y":5}},
+  {"id":9,"title":"Requests / min by status","type":"timeseries","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":0,"y":6,"w":12,"h":8},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"sum by (status)(rate(llm_requests_total{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\",user_id=~\"$user_id\"}[1m]))*60","legendFormat":"{{status}}","refId":"A"}],"fieldConfig":{"defaults":{"unit":"none"},"overrides":[]},"options":{"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"multi"}}},
+  {"id":10,"title":"Latency p50 / p95 / p99","type":"timeseries","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":12,"y":6,"w":12,"h":8},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"histogram_quantile(0.5, sum by (le)(rate(llm_request_duration_seconds_bucket{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\",user_id=~\"$user_id\"}[1m])))","legendFormat":"p50","refId":"A"},{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"histogram_quantile(0.95, sum by (le)(rate(llm_request_duration_seconds_bucket{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\",user_id=~\"$user_id\"}[1m])))","legendFormat":"p95","refId":"B"},{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"histogram_quantile(0.99, sum by (le)(rate(llm_request_duration_seconds_bucket{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\",user_id=~\"$user_id\"}[1m])))","legendFormat":"p99","refId":"C"}],"fieldConfig":{"defaults":{"unit":"s"},"overrides":[]},"options":{"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"multi"}}},
+  {"id":11,"type":"row","title":"Tokens and pipeline stages","collapsed":false,"panels":[],"gridPos":{"h":1,"w":24,"x":0,"y":14}},
+  {"id":12,"title":"Tokens / min by type","type":"timeseries","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":0,"y":15,"w":8,"h":8},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"sum by (type)(rate(llm_tokens_total{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\",user_id=~\"$user_id\",kind!=\"judge\"}[1m]))*60","legendFormat":"{{type}}","refId":"A"}],"fieldConfig":{"defaults":{"unit":"none"},"overrides":[]},"options":{"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"multi"}}},
+  {"id":13,"title":"RAG stage p95","type":"timeseries","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":8,"y":15,"w":8,"h":8},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"histogram_quantile(0.95, sum by (le,stage)(rate(rag_stage_duration_seconds_bucket{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\",user_id=~\"$user_id\"}[1m])))","legendFormat":"{{stage}}","refId":"A"}],"fieldConfig":{"defaults":{"unit":"s"},"overrides":[]},"options":{"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"multi"}}},
+  {"id":14,"title":"LLM call p95 by kind","type":"timeseries","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":16,"y":15,"w":8,"h":8},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"histogram_quantile(0.95, sum by (le,kind)(rate(llm_call_duration_seconds_bucket{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\",user_id=~\"$user_id\",status=\"ok\"}[1m])))","legendFormat":"{{kind}}","refId":"A"}],"fieldConfig":{"defaults":{"unit":"s"},"overrides":[]},"options":{"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"multi"}}},
+  {"id":15,"type":"row","title":"Errors, retries and routing","collapsed":false,"panels":[],"gridPos":{"h":1,"w":24,"x":0,"y":23}},
+  {"id":16,"title":"Errors / min by type","type":"timeseries","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":0,"y":24,"w":8,"h":8},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"sum by (error_type)(rate(llm_requests_total{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\",user_id=~\"$user_id\",status=\"error\"}[1m]))*60","legendFormat":"{{error_type}}","refId":"A"}],"fieldConfig":{"defaults":{"unit":"none"},"overrides":[]},"options":{"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"multi"}}},
+  {"id":17,"title":"Retries and fallbacks / min","type":"timeseries","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":8,"y":24,"w":8,"h":8},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"sum by (error_type)(rate(llm_retries_total{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\",user_id=~\"$user_id\"}[1m]))*60","legendFormat":"retry {{error_type}}","refId":"A"},{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"sum by (reason)(rate(llm_fallbacks_total{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\",user_id=~\"$user_id\"}[1m]))*60","legendFormat":"fallback {{reason}}","refId":"B"}],"fieldConfig":{"defaults":{"unit":"none"},"overrides":[]},"options":{"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"multi"}}},
+  {"id":18,"title":"TTFT p50 / p95","type":"timeseries","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":16,"y":24,"w":8,"h":8},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"histogram_quantile(0.5, sum by (le)(rate(llm_ttft_seconds_bucket{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\",user_id=~\"$user_id\"}[1m])))","legendFormat":"p50","refId":"A"},{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"histogram_quantile(0.95, sum by (le)(rate(llm_ttft_seconds_bucket{prompt_version=~\"$prompt_version\",model=~\"$model\",feature=~\"$feature\",user_id=~\"$user_id\"}[1m])))","legendFormat":"p95","refId":"B"}],"fieldConfig":{"defaults":{"unit":"s"},"overrides":[]},"options":{"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"multi"}}},
+  {"id":19,"type":"row","title":"Cause: injected faults (orange = chaos, blue = alert fired, purple = healer, all dashboards)","collapsed":false,"panels":[],"gridPos":{"h":1,"w":24,"x":0,"y":32}},
+  {"id":20,"title":"Injected faults / min by fault","type":"timeseries","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":0,"y":33,"w":24,"h":6},"description":"Every request that carried an injected fault. Lines up with the error, latency and cost panels above.","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"sum by (fault)(rate(llm_faults_injected_total[1m]))*60","legendFormat":"{{fault}}","refId":"A"}],"fieldConfig":{"defaults":{"unit":"none"},"overrides":[]},"options":{"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"multi"}}}
+ ]
+}

@@ -1,0 +1,44 @@
+# One public address for everything. SITE_ADDRESS examples:
+#   example.com             -> automatic HTTPS (domain pointing at this server)
+#   203-0-113-10.sslip.io   -> automatic HTTPS with NO domain purchase (replace the dots in your server IP with dashes)
+#   :80                     -> plain HTTP, for use behind a tunnel (Cloudflare Tunnel / ngrok) that provides HTTPS
+{$SITE_ADDRESS::80} {
+	encode gzip
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		-Server
+	}
+
+	# Never reachable from the internet: admin control plane, API docs, healer webhook and manual drills
+	@blocked path /api/admin* /api/docs* /api/redoc* /api/openapi.json /healer/grafana* /healer/test*
+	handle @blocked {
+		respond 404
+	}
+
+	handle_path /api/* {
+		reverse_proxy {$APP_UPSTREAM:app:8000} {
+			flush_interval -1
+		}
+	}
+
+	handle /healer/status {
+		rewrite * /status
+		reverse_proxy {$HEALER_UPSTREAM:healer:9000}
+	}
+
+	handle /healer/scorecard {
+		rewrite * /scorecard
+		reverse_proxy {$HEALER_UPSTREAM:healer:9000}
+	}
+
+	handle /grafana/* {
+		reverse_proxy {$GRAFANA_UPSTREAM:lgtm:3000}
+	}
+
+	handle {
+		root * {$WEB_ROOT:/srv/web}
+		try_files {path} /index.html
+		file_server
+	}
+}

@@ -1,0 +1,112 @@
+{
+ "uid": "fr-healing",
+ "title": "LLM Flight Recorder: Self-Healing",
+ "tags": [
+  "flight-recorder"
+ ],
+ "timezone": "browser",
+ "schemaVersion": 39,
+ "version": 1,
+ "editable": true,
+ "refresh": "5s",
+ "time": {
+  "from": "now-30m",
+  "to": "now"
+ },
+ "links": [
+  {
+   "title": "Flight Recorder views",
+   "type": "dashboards",
+   "tags": [
+    "flight-recorder"
+   ],
+   "asDropdown": false,
+   "includeVars": false,
+   "keepTime": true,
+   "icon": "external link"
+  }
+ ],
+ "templating": {
+  "list": []
+ },
+ "annotations": {
+  "list": [
+   {
+    "name": "Chaos injected",
+    "enable": true,
+    "iconColor": "orange",
+    "datasource": {
+     "type": "grafana",
+     "uid": "-- Grafana --"
+    },
+    "target": {
+     "type": "tags",
+     "limit": 100,
+     "matchAny": false,
+     "tags": [
+      "chaos"
+     ]
+    }
+   },
+   {
+    "name": "Alerts fired",
+    "enable": true,
+    "iconColor": "blue",
+    "datasource": {
+     "type": "grafana",
+     "uid": "-- Grafana --"
+    },
+    "target": {
+     "type": "tags",
+     "limit": 100,
+     "matchAny": false,
+     "tags": [
+      "alert"
+     ]
+    }
+   },
+   {
+    "name": "Healer actions",
+    "enable": true,
+    "iconColor": "purple",
+    "datasource": {
+     "type": "grafana",
+     "uid": "-- Grafana --"
+    },
+    "target": {
+     "type": "tags",
+     "limit": 100,
+     "matchAny": false,
+     "tags": [
+      "healer"
+     ]
+    }
+   }
+  ]
+ },
+ "panels": [
+  {"id":1,"type":"row","title":"Outcomes","collapsed":false,"panels":[],"gridPos":{"h":1,"w":24,"x":0,"y":0}},
+  {"id":2,"title":"Healed","type":"stat","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":0,"y":1,"w":4,"h":4},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"sum(increase(healer_incidents_total{result=\"healed\"}[$__range])) or vector(0)","legendFormat":"__auto","refId":"A"}],"fieldConfig":{"defaults":{"unit":"none","thresholds":{"mode":"absolute","steps":[{"color":"green","value":null}]},"color":{"mode":"thresholds"}},"overrides":[]},"options":{"reduceOptions":{"calcs":["lastNotNull"]},"colorMode":"value"}},
+  {"id":3,"title":"Mitigated","type":"stat","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":4,"y":1,"w":4,"h":4},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"sum(increase(healer_incidents_total{result=\"mitigated\"}[$__range])) or vector(0)","legendFormat":"__auto","refId":"A"}],"fieldConfig":{"defaults":{"unit":"none","thresholds":{"mode":"absolute","steps":[{"color":"blue","value":null}]},"color":{"mode":"thresholds"}},"overrides":[]},"options":{"reduceOptions":{"calcs":["lastNotNull"]},"colorMode":"value"}},
+  {"id":4,"title":"Escalated to a human","type":"stat","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":8,"y":1,"w":4,"h":4},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"sum(increase(healer_incidents_total{result=\"escalated\"}[$__range])) or vector(0)","legendFormat":"__auto","refId":"A"}],"fieldConfig":{"defaults":{"unit":"none","thresholds":{"mode":"absolute","steps":[{"color":"red","value":null}]},"color":{"mode":"thresholds"}},"overrides":[]},"options":{"reduceOptions":{"calcs":["lastNotNull"]},"colorMode":"value"}},
+  {"id":5,"title":"Active incidents","type":"stat","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":12,"y":1,"w":4,"h":4},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"max(healer_active_incidents) or vector(0)","legendFormat":"__auto","refId":"A"}],"fieldConfig":{"defaults":{"unit":"none"},"overrides":[]},"options":{"reduceOptions":{"calcs":["lastNotNull"]},"colorMode":"value"}},
+  {"id":6,"title":"Avg time to recover","type":"stat","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":16,"y":1,"w":4,"h":4},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"sum(increase(healer_time_to_recover_seconds_sum[$__range])) / sum(increase(healer_time_to_recover_seconds_count[$__range]))","legendFormat":"__auto","refId":"A"}],"fieldConfig":{"defaults":{"unit":"s","decimals":0},"overrides":[]},"options":{"reduceOptions":{"calcs":["lastNotNull"]},"colorMode":"value"}},
+  {"id":7,"title":"Overrides applied","type":"stat","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":20,"y":1,"w":4,"h":4},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"sum(increase(healer_actions_total{outcome=\"applied\"}[$__range])) or vector(0)","legendFormat":"__auto","refId":"A"}],"fieldConfig":{"defaults":{"unit":"none"},"overrides":[]},"options":{"reduceOptions":{"calcs":["lastNotNull"]},"colorMode":"value"}},
+  {"id":8,"type":"row","title":"Detection scorecard: did an alert catch every injected fault?","collapsed":false,"panels":[],"gridPos":{"h":1,"w":24,"x":0,"y":5}},
+  {"id":9,"title":"Detection coverage","type":"stat","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":0,"y":6,"w":4,"h":4},"description":"Share of injected-fault episodes that an alert caught. Goal: 100%.","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"max(healer_detection_coverage)","legendFormat":"__auto","refId":"A"}],"fieldConfig":{"defaults":{"unit":"percent","decimals":0,"thresholds":{"mode":"absolute","steps":[{"color":"red","value":null},{"color":"green","value":100}]},"color":{"mode":"thresholds"}},"overrides":[]},"options":{"reduceOptions":{"calcs":["lastNotNull"]},"colorMode":"value"}},
+  {"id":10,"title":"Faults missed","type":"stat","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":4,"y":6,"w":4,"h":4},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"count(healer_fault_detected == 0) or vector(0)","legendFormat":"__auto","refId":"A"}],"fieldConfig":{"defaults":{"unit":"none","thresholds":{"mode":"absolute","steps":[{"color":"green","value":null},{"color":"red","value":1}]},"color":{"mode":"thresholds"}},"overrides":[]},"options":{"reduceOptions":{"calcs":["lastNotNull"]},"colorMode":"value"}},
+  {"id":11,"title":"Avg time to detect","type":"stat","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":8,"y":6,"w":4,"h":4},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"avg(healer_time_to_detect_seconds)","legendFormat":"__auto","refId":"A"}],"fieldConfig":{"defaults":{"unit":"s","decimals":0},"overrides":[]},"options":{"reduceOptions":{"calcs":["lastNotNull"]},"colorMode":"value"}},
+  {"id":12,"title":"Injected faults / min","type":"timeseries","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":12,"y":6,"w":12,"h":4},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"sum by (fault)(rate(llm_faults_injected_total[1m]))*60","legendFormat":"{{fault}}","refId":"A"}],"fieldConfig":{"defaults":{"unit":"none"},"overrides":[]},"options":{"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"multi"}}},
+  {"id":13,"title":"Time to detect per injected fault (seconds)","type":"table","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":0,"y":10,"w":12,"h":8},"description":"One row per injected fault episode: which alert caught it and how many seconds after the injection began.","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"healer_time_to_detect_seconds","legendFormat":"__auto","refId":"A","format":"table","instant":true}],"fieldConfig":{"defaults":{"unit":"none"},"overrides":[]},"transformations":[{"id":"organize","options":{"excludeByName":{"Time":true,"__name__":true,"job":true,"instance":true}}}],"options":{"showHeader":true}},
+  {"id":14,"title":"Faults NOT detected (value 0)","type":"table","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":12,"y":10,"w":12,"h":8},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"healer_fault_detected == 0","legendFormat":"__auto","refId":"A","format":"table","instant":true}],"fieldConfig":{"defaults":{"unit":"none"},"overrides":[]},"transformations":[{"id":"organize","options":{"excludeByName":{"Time":true,"__name__":true,"job":true,"instance":true}}}],"options":{"showHeader":true}},
+  {"id":15,"title":"Alerts received / 5 min","type":"timeseries","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":0,"y":18,"w":24,"h":6},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"sum by (alertname)(increase(healer_alerts_received_total[5m]))","legendFormat":"{{alertname}}","refId":"A"}],"fieldConfig":{"defaults":{"unit":"none"},"overrides":[]},"options":{"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"multi"}}},
+  {"id":16,"type":"row","title":"What the healer did","collapsed":false,"panels":[],"gridPos":{"h":1,"w":24,"x":0,"y":24}},
+  {"id":17,"title":"Incidents by playbook and result","type":"timeseries","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":0,"y":25,"w":12,"h":8},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"sum by (playbook, result)(increase(healer_incidents_total[5m]))","legendFormat":"{{playbook}}: {{result}}","refId":"A"}],"fieldConfig":{"defaults":{"unit":"none"},"overrides":[]},"options":{"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"multi"}}},
+  {"id":18,"title":"Actions by outcome","type":"timeseries","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":12,"y":25,"w":12,"h":8},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"sum by (action, outcome)(increase(healer_actions_total[5m]))","legendFormat":"{{action}}: {{outcome}}","refId":"A"}],"fieldConfig":{"defaults":{"unit":"none"},"overrides":[]},"options":{"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"multi"}}},
+  {"id":19,"type":"row","title":"Effect on the system (purple lines = healer actions)","collapsed":false,"panels":[],"gridPos":{"h":1,"w":24,"x":0,"y":33}},
+  {"id":20,"title":"Error rate","type":"timeseries","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":0,"y":34,"w":8,"h":8},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"100*(sum(rate(llm_requests_total{status=\"error\"}[1m])) or vector(0))/sum(rate(llm_requests_total[1m]))","legendFormat":"__auto","refId":"A"}],"fieldConfig":{"defaults":{"unit":"percent"},"overrides":[]},"options":{"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"multi"}}},
+  {"id":21,"title":"Burn rate $/h","type":"timeseries","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":8,"y":34,"w":8,"h":8},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"sum(rate(llm_cost_dollars_total[1m]))*3600","legendFormat":"__auto","refId":"A"}],"fieldConfig":{"defaults":{"unit":"currencyUSD"},"overrides":[]},"options":{"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"multi"}}},
+  {"id":22,"title":"Active overrides","type":"timeseries","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":16,"y":34,"w":8,"h":8},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"max(llm_overrides_active)","legendFormat":"__auto","refId":"A"}],"fieldConfig":{"defaults":{"unit":"none"},"overrides":[]},"options":{"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"multi"}}},
+  {"id":23,"title":"Time to recover p50 / p95","type":"timeseries","datasource":{"type":"prometheus","uid":"fr-prometheus"},"gridPos":{"x":0,"y":42,"w":12,"h":8},"description":"","targets":[{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"histogram_quantile(0.5, sum by (le)(rate(healer_time_to_recover_seconds_bucket[1h])))","legendFormat":"p50","refId":"A"},{"datasource":{"type":"prometheus","uid":"fr-prometheus"},"expr":"histogram_quantile(0.95, sum by (le)(rate(healer_time_to_recover_seconds_bucket[1h])))","legendFormat":"p95","refId":"B"}],"fieldConfig":{"defaults":{"unit":"s"},"overrides":[]},"options":{"legend":{"displayMode":"list","placement":"bottom"},"tooltip":{"mode":"multi"}}}
+ ]
+}
