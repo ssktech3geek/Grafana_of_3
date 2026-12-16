@@ -1,3 +1,0 @@
-# for scripts/ and grafana/gen on your own machine (the containers do not need this file)
-httpx==0.29.0
-pyyaml==6.0.4
