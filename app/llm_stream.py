@@ -8,21 +8,17 @@ from typing import AsyncIterator
 from opentelemetry import trace
 from opentelemetry.trace import Status, StatusCode
 
+from . import overrides as ov
 from .config import settings
-from .llm import LLMError, LLMResult, classify, chaos_gate, get_client, pick_model, request_kwargs
+from .llm import RETRYABLE, LLMError, LLMResult, _get_client, classify, chaos_gate, pick_model, request_kwargs
 from .metrics import Labels, rec
-from .mock_llm import mock_stream
 from .pricing import cost_usd, estimate_tokens
 
 
 async def _tokens(messages: list[dict[str, str]], model: str) -> AsyncIterator[tuple[str, int | None, int | None]]:
     """Yields (chunk, input_tokens, output_tokens); token counts are only set on the last item."""
-    if settings.is_mock:
-        async for piece in mock_stream(messages, settings.max_output_tokens, model):
-            yield piece, None, None
-        return
     kw = request_kwargs(model, messages)
-    stream = await get_client().chat.completions.create(**kw, stream=True, stream_options={"include_usage": True})
+    stream = await _get_client(model).chat.completions.create(**kw, stream=True, stream_options={"include_usage": True})
     async for chunk in stream:
         if chunk.usage:
             yield "", chunk.usage.prompt_tokens, chunk.usage.completion_tokens
@@ -30,13 +26,17 @@ async def _tokens(messages: list[dict[str, str]], model: str) -> AsyncIterator[t
             yield chunk.choices[0].delta.content, None, None
 
 
-async def stream_chat(messages: list[dict[str, str]], labels: Labels, chaos: str | None) -> AsyncIterator[str | LLMResult]:
+async def stream_chat(messages: list[dict[str, str]], labels: Labels, chaos: str | None,
+                      model_override: str | None = None) -> AsyncIterator[str | LLMResult]:
     """Yields text chunks, then one final LLMResult. No mid-stream retries (a stream cannot be replayed)."""
     r, span = rec(), trace.get_current_span()
-    model = pick_model(labels)
+    model = pick_model(labels, model_override)
     lab = replace(labels, model=model)
     span.set_attributes({"gen_ai.operation.name": "chat", "gen_ai.request.model": model, "llm.kind": "answer",
                          "llm.streaming": True})
+    if ov.get("force_fallback", False) and model == settings.llm_fallback_model and labels.model != model:
+        r.fallback(labels, "override")
+        span.add_event("llm.fallback", {"from": labels.model, "to": model, "reason": "override"})
     est_in = estimate_tokens(" ".join(m["content"] for m in messages))
     start, first, parts, tin, tout = time.perf_counter(), None, [], None, None
     try:
@@ -56,6 +56,14 @@ async def stream_chat(messages: list[dict[str, str]], labels: Labels, chaos: str
         r.cost_add(lab, "waste", cost_usd(model, est_in, 0))
         span.set_status(Status(StatusCode.ERROR, etype))
         span.record_exception(exc)
+        fallback = settings.llm_fallback_model
+        if (not parts and ov.get("auto_fallback", settings.auto_fallback) and fallback
+                and model != fallback and etype in RETRYABLE):
+            r.fallback(labels, etype)
+            span.add_event("llm.fallback", {"from": model, "to": fallback, "reason": etype})
+            async for fallback_item in stream_chat(messages, labels, chaos, fallback):
+                yield fallback_item
+            return
         raise LLMError(etype, str(exc)[:200] or etype) from exc
     text = "".join(parts).strip()
     tin = tin if tin is not None else est_in

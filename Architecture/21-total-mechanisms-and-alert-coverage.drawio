@@ -1,0 +1,110 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="65bd71144e">
+    <diagram id="21-total-mechanisms-and-alert-coverage" name="Total mechanisms and alert coverage">
+        <mxGraphModel dx="2129" dy="1153" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1160" math="0" shadow="0">
+            <root>
+                <mxCell id="0" />
+                <mxCell id="1" parent="0" />
+                <mxCell id="title" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#164e63;strokeColor=#22d3ee;fontColor=#ffffff;fontSize=22;fontStyle=1;spacing=12;" value="&lt;b&gt;LLM Flight Recorder ? end-to-end mechanisms&lt;/b&gt;&lt;br&gt;Request path ? routing ? safeguards ? telemetry ? alerting ? healing" vertex="1">
+                    <mxGeometry height="70" width="1680" x="40" y="20" as="geometry" />
+                </mxCell>
+                <mxCell id="client" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1f2937;strokeColor=#60a5fa;fontColor=#f9fafb;fontSize=15;spacing=10;" value="Client / loadgen&lt;br&gt;POST /ask ? /ask/stream ? feedback" vertex="1">
+                    <mxGeometry height="90" width="250" x="50" y="140" as="geometry" />
+                </mxCell>
+                <mxCell id="guard" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#14532d;strokeColor=#4ade80;fontColor=#ffffff;fontSize=14;spacing=8;" value="FastAPI + injection guard&lt;br&gt;Detect before retrieval/provider&lt;br&gt;blocked ? HTTP 400 + trace id" vertex="1">
+                    <mxGeometry height="110" width="300" x="370" y="130" as="geometry" />
+                </mxCell>
+                <mxCell id="rag" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1f2937;strokeColor=#60a5fa;fontColor=#f9fafb;fontSize=15;spacing=10;" value="RAG pipeline&lt;br&gt;retrieval ? prompt build ? generation&lt;br&gt;runaway loop hard limit" vertex="1">
+                    <mxGeometry height="110" width="310" x="760" y="130" as="geometry" />
+                </mxCell>
+                <mxCell id="provider" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1f2937;strokeColor=#60a5fa;fontColor=#f9fafb;fontSize=15;spacing=10;" value="OpenAI primary&lt;br&gt;real API call + retries" vertex="1">
+                    <mxGeometry height="85" width="250" x="1160" y="100" as="geometry" />
+                </mxCell>
+                <mxCell id="fallback" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#713f12;strokeColor=#facc15;fontColor=#ffffff;fontSize=14;spacing=8;" value="Grok fallback&lt;br&gt;retryable OpenAI failures / override" vertex="1">
+                    <mxGeometry height="95" width="270" x="1540" y="160" as="geometry" />
+                </mxCell>
+                <mxCell id="stream" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1f2937;strokeColor=#60a5fa;fontColor=#f9fafb;fontSize=15;spacing=10;" value="SSE streaming&lt;br&gt;first chunk records TTFT&lt;br&gt;loadgen scenarios currently use /ask" vertex="1">
+                    <mxGeometry height="90" width="330" x="1160" y="220" as="geometry" />
+                </mxCell>
+                <mxCell id="metrics" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1f2937;strokeColor=#60a5fa;fontColor=#f9fafb;fontSize=15;spacing=10;" value="Prometheus metrics&lt;br&gt;requests ? latency ? tokens ? cost&lt;br&gt;fallbacks ? injection ? overrides" vertex="1">
+                    <mxGeometry height="110" width="310" x="50" y="340" as="geometry" />
+                </mxCell>
+                <mxCell id="traces" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1f2937;strokeColor=#60a5fa;fontColor=#f9fafb;fontSize=15;spacing=10;" value="OpenTelemetry ? Tempo&lt;br&gt;rag.ask + retrieval/prompt/generation&lt;br&gt;sampled async judge span" vertex="1">
+                    <mxGeometry height="110" width="340" x="440" y="340" as="geometry" />
+                </mxCell>
+                <mxCell id="logs" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1f2937;strokeColor=#60a5fa;fontColor=#f9fafb;fontSize=15;spacing=10;" value="Loki logs / correlation&lt;br&gt;trace/request context" vertex="1">
+                    <mxGeometry height="100" width="290" x="850" y="340" as="geometry" />
+                </mxCell>
+                <mxCell id="grafana" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#581c87;strokeColor=#c084fc;fontColor=#ffffff;fontSize=14;spacing=8;" value="Grafana dashboards + alert evaluator&lt;br&gt;Prometheus queries; rule windows/thresholds" vertex="1">
+                    <mxGeometry height="110" width="390" x="1210" y="350" as="geometry" />
+                </mxCell>
+                <mxCell id="mail" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#713f12;strokeColor=#facc15;fontColor=#ffffff;fontSize=14;spacing=8;" value="Email contact point / SMTP&lt;br&gt;requires configured notification routing" vertex="1">
+                    <mxGeometry height="100" width="290" x="1450" y="530" as="geometry" />
+                </mxCell>
+                <mxCell id="healer" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#581c87;strokeColor=#c084fc;fontColor=#ffffff;fontSize=14;spacing=8;" value="Healer :9000&lt;br&gt;webhook ? diagnose ? allow-listed override&lt;br&gt;verify ? recover/revert/escalate" vertex="1">
+                    <mxGeometry height="120" width="400" x="1000" y="600" as="geometry" />
+                </mxCell>
+                <mxCell id="override" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#713f12;strokeColor=#facc15;fontColor=#ffffff;fontSize=14;spacing=8;" value="App runtime overrides&lt;br&gt;force_fallback ? throttle ? caps&lt;br&gt;TTL expiration" vertex="1">
+                    <mxGeometry height="100" width="330" x="310" y="570" as="geometry" />
+                </mxCell>
+                <mxCell id="notes" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1f2937;strokeColor=#60a5fa;fontColor=#f9fafb;fontSize=14;spacing=8;" value="Alert wiring after this update&lt;br&gt;? Every firing rule reaches the healer webhook, then continues to the provisioned Grafana Email Alerting contact point.&lt;br&gt;? Injection rule and security playbook select status=blocked|passed, matching the app metric labels.&lt;br&gt;? Each injected fault has a targeted rule/playbook; normal traffic is baseline. Both-provider outage is escalated because no override can restore an unavailable provider.&lt;br&gt;? Prometheus series include llm_request_duration_seconds, llm_tokens_total, llm_cost_dollars_total, llm_prompt_injection_total, and llm_prompt_size_bucket." vertex="1">
+                    <mxGeometry height="210" width="1680" x="40" y="760" as="geometry" />
+                </mxCell>
+                <mxCell id="legend" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1f2937;strokeColor=#60a5fa;fontColor=#f9fafb;fontSize=15;spacing=10;" value="Green = request/security path ? Yellow = fallback/override ? Purple = alert/healer ? Orange edges = error/fallback path" vertex="1">
+                    <mxGeometry height="60" width="1680" x="40" y="1040" as="geometry" />
+                </mxCell>
+                <mxCell id="e0" edge="1" parent="1" source="client" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#60a5fa;fontColor=#eeeeee;labelBackgroundColor=#1f2937;" target="guard" value="request">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="e1" edge="1" parent="1" source="guard" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#4ade80;fontColor=#eeeeee;labelBackgroundColor=#1f2937;" target="rag" value="allowed">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="e2" edge="1" parent="1" source="rag" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#60a5fa;fontColor=#eeeeee;labelBackgroundColor=#1f2937;" target="provider" value="primary">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="e3" edge="1" parent="1" source="provider" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#facc15;fontColor=#eeeeee;labelBackgroundColor=#1f2937;" target="fallback" value="retry exhausted / force override">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="e4" edge="1" parent="1" source="fallback" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#facc15;fontColor=#eeeeee;labelBackgroundColor=#1f2937;" target="rag" value="completion">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="e5" edge="1" parent="1" source="rag" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#60a5fa;fontColor=#eeeeee;labelBackgroundColor=#1f2937;" target="stream" value="streaming alternative">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="e6" edge="1" parent="1" source="guard" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#4ade80;fontColor=#eeeeee;labelBackgroundColor=#1f2937;" target="metrics" value="blocked counter">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="e7" edge="1" parent="1" source="rag" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#60a5fa;fontColor=#eeeeee;labelBackgroundColor=#1f2937;" target="metrics" value="metrics">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="e8" edge="1" parent="1" source="rag" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#60a5fa;fontColor=#eeeeee;labelBackgroundColor=#1f2937;" target="traces" value="spans">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="e9" edge="1" parent="1" source="rag" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#60a5fa;fontColor=#eeeeee;labelBackgroundColor=#1f2937;" target="logs" value="logs">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="e10" edge="1" parent="1" source="metrics" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#c084fc;fontColor=#eeeeee;labelBackgroundColor=#1f2937;" target="grafana" value="scrape / alert rules">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="e11" edge="1" parent="1" source="traces" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#c084fc;fontColor=#eeeeee;labelBackgroundColor=#1f2937;" target="grafana" value="Tempo Explore / trace links">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="e12" edge="1" parent="1" source="logs" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#c084fc;fontColor=#eeeeee;labelBackgroundColor=#1f2937;" target="grafana" value="Loki Explore">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="e13" edge="1" parent="1" source="grafana" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#facc15;fontColor=#eeeeee;labelBackgroundColor=#1f2937;" target="mail" value="email route">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="e14" edge="1" parent="1" source="grafana" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#c084fc;fontColor=#eeeeee;labelBackgroundColor=#1f2937;" target="healer" value="webhook only when a matching rule fires">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="e15" edge="1" parent="1" source="healer" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#c084fc;fontColor=#eeeeee;labelBackgroundColor=#1f2937;" target="override" value="admin API action">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="e16" edge="1" parent="1" source="override" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#facc15;fontColor=#eeeeee;labelBackgroundColor=#1f2937;" target="rag" value="subsequent requests">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

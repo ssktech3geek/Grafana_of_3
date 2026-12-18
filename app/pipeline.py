@@ -75,6 +75,7 @@ async def prepare(question: str, labels: Labels, chaos_mode: str | None, root) -
         passages = _cap(passages)
         messages = build_messages(labels.prompt_version, question, passages)
         chars = sum(len(m["content"]) for m in messages)
+        rec().prompt_size.record(chars, labels.attrs())
         sp.set_attributes({"prompt.version": labels.prompt_version, "prompt.chars": chars,
                            "prompt.est_tokens": chars // 4, "prompt.preview": safe_text(messages[-1]["content"]),
                            "rag.abstained": abstain})

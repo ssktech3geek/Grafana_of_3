@@ -12,7 +12,7 @@ from .config import settings
 
 
 def require_admin(x_admin_token: str = Header(default="")) -> None:
-    if not hmac.compare_digest(x_admin_token, settings.admin_token):
+    if not settings.admin_token or not hmac.compare_digest(x_admin_token, settings.admin_token):
         raise HTTPException(401, "missing or wrong X-Admin-Token")
 
 

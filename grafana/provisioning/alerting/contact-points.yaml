@@ -1,5 +1,5 @@
 apiVersion: 1
-# Every alert goes to the healer. The healer repairs, verifies, and relays to Discord/Slack when configured.
+# Every alert goes to the healer; a matching child route also preserves Grafana email notifications.
 # $HEALER_TOKEN is expanded by Grafana from the lgtm container's environment (set in docker-compose.yml).
 contactPoints:
   - orgId: 1
@@ -13,6 +13,15 @@ contactPoints:
           authorization_scheme: Bearer
           authorization_credentials: $HEALER_TOKEN
         disableResolveMessage: false
+  - orgId: 1
+    name: Email Alerting
+    receivers:
+      - uid: fr-email-alerting
+        type: email
+        settings:
+          addresses: $ALERT_EMAIL_TO
+          singleEmail: false
+        disableResolveMessage: false
 policies:
   - orgId: 1
     receiver: flight-recorder-healer
@@ -20,3 +29,11 @@ policies:
     group_wait: 5s
     group_interval: 30s
     repeat_interval: 5m
+    routes:
+      - receiver: Email Alerting
+        object_matchers: []
+        continue: true
+        group_by: ['alertname']
+        group_wait: 5s
+        group_interval: 30s
+        repeat_interval: 5m

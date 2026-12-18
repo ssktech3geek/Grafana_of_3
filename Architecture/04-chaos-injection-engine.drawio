@@ -1,0 +1,67 @@
+<mxfile host="65bd71144e">
+    <diagram id="04chaosinjectionenginedrawio" name="Chaos Injection Engine">
+        <mxGraphModel dx="1296" dy="851" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="700" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=26;fontStyle=1;fontColor=#17365D;" value="Chaos Injection Engine" vertex="1">
+                    <mxGeometry height="42" width="1540" x="30" y="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="subtitle" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontColor=#555555;whiteSpace=wrap;" value="Loadgen scenarios set an X-Chaos header or send adversarial prompt text; app.chaos applies deterministic fault paths." vertex="1">
+                    <mxGeometry height="44" width="1536" x="32" y="67" as="geometry"/>
+                </mxCell>
+                <mxCell id="cli" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;spacing=8;align=center;verticalAlign=middle;" value="&lt;div style=&quot;font-weight:bold&quot;&gt;loadgen CLI&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;scenario ? duration ? rps&lt;br&gt;chaos-ratio&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="105" width="220" x="50" y="250" as="geometry"/>
+                </mxCell>
+                <mxCell id="oliiiG0ELGoBUtH1RkdD-1" edge="1" parent="1" source="ask" style="edgeStyle=none;html=1;" target="parse" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="ask" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;spacing=8;align=center;verticalAlign=middle;" value="&lt;div style=&quot;font-weight:bold&quot;&gt;POST /ask&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;X-Chaos for chaos modes&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="105" width="220" x="350" y="250" as="geometry"/>
+                </mxCell>
+                <mxCell id="parse" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;spacing=8;align=center;verticalAlign=middle;" value="&lt;div style=&quot;font-weight:bold&quot;&gt;chaos.parse&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;CHAOS_ENABLED + allowed mode&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="105" width="220" x="650" y="250" as="geometry"/>
+                </mxCell>
+                <mxCell id="inject" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;spacing=8;align=center;verticalAlign=middle;" value="&lt;div style=&quot;font-weight:bold&quot;&gt;Inject scenario effect&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;provider failure ? delay&lt;br&gt;query replacement ? filler&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="105" width="220" x="950" y="250" as="geometry"/>
+                </mxCell>
+                <mxCell id="app" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#4f9d8b;fontSize=14;spacing=8;align=center;verticalAlign=middle;" value="&lt;div style=&quot;font-weight:bold&quot;&gt;RAG + routing behavior&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;error ? fallback ? empty retrieval&lt;br&gt;large prompt ? loop&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="105" width="220" x="1250" y="250" as="geometry"/>
+                </mxCell>
+                <mxCell id="observe" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;spacing=8;align=center;verticalAlign=middle;" value="&lt;div style=&quot;font-weight:bold&quot;&gt;Observe outcome&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;loadgen counters ? metrics&lt;br&gt;traces ? alert rules&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="105" width="220" x="950" y="480" as="geometry"/>
+                </mxCell>
+                <mxCell id="note" parent="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;spacing=8;align=left;verticalAlign=middle;" value="&lt;div style=&quot;font-weight:bold&quot;&gt;prompt_injection is different: the generator sends attack phrases in question text; it does not set X-Chaos. The guard blocks it at the request boundary.&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="120" width="500" x="350" y="480" as="geometry"/>
+                </mxCell>
+                <mxCell id="e0" edge="1" parent="1" source="cli" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" target="ask" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e1" edge="1" parent="1" source="ask" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" target="parse" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e2" edge="1" parent="1" source="parse" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" target="inject" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e3" edge="1" parent="1" source="inject" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" target="app" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e4" edge="1" parent="1" source="app" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" target="observe" value="">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1340" y="532.5"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e5" edge="1" parent="1" source="cli" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" target="note" value="attack-text path">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="160" y="390"/>
+                            <mxPoint x="600" y="390"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

@@ -12,8 +12,6 @@ from .config import settings
 log = logging.getLogger("flight_recorder")
 
 PRICES: dict[str, tuple[float, float]] = {
-    "mock-llm-lite": (0.05, 0.20),
-    "mock-llm": (0.15, 0.60),
     # Gemini 3.x Flash: introductory paid price per Google docs through 2026-12-31 (rises to 1.50/7.50 on 2027-01-01)
     "gemini-3.8-flash": (0.75, 3.75),
     "gemini-3.7-flash": (0.75, 3.75),

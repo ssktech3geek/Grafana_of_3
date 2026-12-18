@@ -28,7 +28,7 @@ def check(name: str, cond: bool, extra: str = "") -> None:
 
 async def main() -> None:
     print(f"provider={settings.llm_provider} model={settings.llm_model} fallback={settings.llm_fallback_model or '-'} judge_mode={settings.judge_mode}")
-    check("provider is not mock", not settings.is_mock, "(set LLM_PROVIDER in .env)")
+    check("OpenAI primary key is configured", bool(settings.llm_api_key), "(set OPENAI_API_KEY in .env)")
     check("model has a known price", settings.llm_model.split('/')[-1] in PRICES or settings.llm_provider == "ollama", str(price_for(settings.llm_model)))
     r = await chat(MSG, L, kind="answer")
     check("answer call", bool(r.text), f"{r.text[:70]!r} tokens={r.input_tokens}/{r.output_tokens} cost=${r.cost_usd:.6f}")

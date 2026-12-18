@@ -11,7 +11,6 @@ from opentelemetry.trace import SpanContext, Status, StatusCode
 from .config import settings
 from .llm import chat
 from .metrics import Labels, rec
-from .mock_llm import support
 from .telemetry import child_of
 
 log = logging.getLogger("flight_recorder")
@@ -23,12 +22,12 @@ SYSTEM = ('You are a strict evaluator. Score FAITHFULNESS from 0 to 1: the share
 
 
 def _use_llm() -> bool:
-    return settings.judge_mode == "llm" or (settings.judge_mode == "auto" and not settings.is_mock)
+    return settings.judge_mode != "off"
 
 
 async def _score(labels: Labels, question: str, answer: str, context: str) -> float:
     if not _use_llm():
-        return round(0.05 if not context.strip() else support(answer, context), 3)
+        return 0.0
     msgs = [{"role": "system", "content": SYSTEM},
             {"role": "user", "content": f"CONTEXT:\n{context or '(empty)'}\n\nQUESTION: {question}\n\nANSWER: {answer}"}]
     res = await chat(msgs, labels, kind="judge", model=settings.judge_model)

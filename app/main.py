@@ -8,6 +8,7 @@ from typing import Literal
 
 from fastapi import FastAPI, Header, HTTPException
 from fastapi.responses import JSONResponse, StreamingResponse
+from opentelemetry import trace
 from pydantic import BaseModel, Field
 
 from . import chaos
@@ -45,8 +46,8 @@ class FeedbackRequest(BaseModel):
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     n = await asyncio.to_thread(lambda: retriever().count())  # loads embedding model + indexes the FAQ
-    if settings.admin_token == "change-me-admin-token":
-        log.warning("ADMIN_TOKEN is the default; set a real one in .env before sharing this service")
+    if not settings.admin_token:
+        log.warning("ADMIN_TOKEN is unset; admin endpoints will reject requests")
     log.info("ready: provider=%s model=%s fallback=%s docs=%d telemetry=%s", settings.llm_provider,
              settings.llm_model, settings.llm_fallback_model or "-", n, TELEMETRY_ON)
     yield
@@ -86,8 +87,10 @@ async def ask(body: AskRequest, x_chaos: str | None = Header(default=None)):
     try:
         result = await run_rag(body.question, labels, chaos.parse(x_chaos))
     except guard.Blocked as exc:
-        return JSONResponse({"error": "blocked_by_guard", "pattern": exc.pattern,
-                             "trace_id": getattr(exc, "trace_id", "")}, status_code=400)
+        span_ctx = trace.get_current_span().get_span_context()
+        trace_id = f"{span_ctx.trace_id:032x}" if span_ctx.is_valid else ""
+        return JSONResponse({"error": "Prompt injection detected", "status": "blocked",
+                             "trace_id": trace_id}, status_code=400)
     except LLMError as exc:
         return JSONResponse({"error": exc.error_type, "message": str(exc), "request_id": exc.request_id,
                              "trace_id": exc.trace_id}, status_code=HTTP_FOR.get(exc.error_type, 502))
@@ -100,6 +103,12 @@ async def ask_stream(body: AskRequest, x_chaos: str | None = Header(default=None
     labels = _labels(body)
     if (blocked := _throttled(labels)) is not None:
         return blocked
+    if pattern := guard.detect(body.question):
+        rec().injection_seen(labels, pattern, "blocked")
+        span_ctx = trace.get_current_span().get_span_context()
+        trace_id = f"{span_ctx.trace_id:032x}" if span_ctx.is_valid else ""
+        return JSONResponse({"error": "Prompt injection detected", "status": "blocked",
+                             "trace_id": trace_id}, status_code=400)
     return StreamingResponse(stream_rag(body.question, labels, chaos.parse(x_chaos)), media_type="text/event-stream")
 
 

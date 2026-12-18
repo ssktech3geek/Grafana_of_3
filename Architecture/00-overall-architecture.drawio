@@ -1,0 +1,80 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="65bd71144e">
+    <diagram id="00overallarchitecturedrawio" name="Overall Architecture">
+        <mxGraphModel dx="1344" dy="883" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="850" math="0" shadow="0">
+            <root>
+                <mxCell id="0" />
+                <mxCell id="1" parent="0" />
+                <mxCell id="title" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=26;fontStyle=1;fontColor=#17365D;" value="Overall Architecture" vertex="1">
+                    <mxGeometry height="42" width="1540" x="30" y="20" as="geometry" />
+                </mxCell>
+                <mxCell id="subtitle" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontColor=#555555;whiteSpace=wrap;" value="Runtime view of the Compose stack, provider paths, telemetry backends, and operator surfaces." vertex="1">
+                    <mxGeometry height="44" width="1536" x="32" y="67" as="geometry" />
+                </mxCell>
+                <mxCell id="client" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;spacing=8;align=center;verticalAlign=middle;" value="&lt;div style=&quot;font-weight:bold&quot;&gt;Caller / loadgen&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;POST /ask or /ask/stream&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="105" width="220" x="40" y="220" as="geometry" />
+                </mxCell>
+                <mxCell id="api" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;spacing=8;align=center;verticalAlign=middle;" value="&lt;div style=&quot;font-weight:bold&quot;&gt;FastAPI app :8000&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;health ? feedback ? admin&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="105" width="220" x="330" y="220" as="geometry" />
+                </mxCell>
+                <mxCell id="guard" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;spacing=8;align=center;verticalAlign=middle;" value="&lt;div style=&quot;font-weight:bold&quot;&gt;Guard + RAG pipeline&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;Chroma FAQ retrieval&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="105" width="220" x="620" y="220" as="geometry" />
+                </mxCell>
+                <mxCell id="openai" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;spacing=8;align=center;verticalAlign=middle;" value="&lt;div style=&quot;font-weight:bold&quot;&gt;OpenAI API&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;Primary model&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="105" width="220" x="960" y="130" as="geometry" />
+                </mxCell>
+                <mxCell id="grok" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;spacing=8;align=center;verticalAlign=middle;" value="&lt;div style=&quot;font-weight:bold&quot;&gt;xAI Grok API&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;Fallback model&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="105" width="220" x="960" y="300" as="geometry" />
+                </mxCell>
+                <mxCell id="telemetry" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#4f9d8b;fontSize=14;spacing=8;align=center;verticalAlign=middle;" value="&lt;div style=&quot;font-weight:bold&quot;&gt;OpenTelemetry / OpenLIT&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;metrics ? traces ? logs&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="105" width="220" x="620" y="425" as="geometry" />
+                </mxCell>
+                <mxCell id="lgtm" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#4f9d8b;fontSize=14;spacing=8;align=center;verticalAlign=middle;" value="&lt;div style=&quot;font-weight:bold&quot;&gt;LGTM service&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;OTLP :4318 ? Prometheus :9090&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="105" width="220" x="980" y="425" as="geometry" />
+                </mxCell>
+                <mxCell id="grafana" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;spacing=8;align=center;verticalAlign=middle;" value="&lt;div style=&quot;font-weight:bold&quot;&gt;Grafana :3000&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;fr-main + provisioned alerts&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="105" width="220" x="1290" y="510" as="geometry" />
+                </mxCell>
+                <mxCell id="healer" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;spacing=8;align=center;verticalAlign=middle;" value="&lt;div style=&quot;font-weight:bold&quot;&gt;Healer :9000&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;alert diagnose ? verify ? override&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="105" width="220" x="330" y="510" as="geometry" />
+                </mxCell>
+                <mxCell id="smtp" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;spacing=8;align=center;verticalAlign=middle;" value="&lt;div style=&quot;font-weight:bold&quot;&gt;Grafana email contact point&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;provisioned; uses SMTP env vars + ALERT_EMAIL_TO&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="105" width="220" x="1290" y="680" as="geometry" />
+                </mxCell>
+                <mxCell id="note" parent="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;spacing=8;align=left;verticalAlign=middle;" value="&lt;div style=&quot;font-weight:bold&quot;&gt;Docker Compose: app, healer, loadgen, and bundled lgtm. Provider/API keys and tokens come from .env. Email routing depends on the live Grafana notification policy.&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="100" width="700" x="290" y="670" as="geometry" />
+                </mxCell>
+                <mxCell id="e0" edge="1" parent="1" source="client" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" target="api" value="HTTP">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="e1" edge="1" parent="1" source="api" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" target="guard" value="request">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="e2" edge="1" parent="1" source="guard" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" target="openai" value="primary">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="e3" edge="1" parent="1" source="guard" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" target="grok" value="on failure / override">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="e4" edge="1" parent="1" source="api" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" target="telemetry" value="OTel signals">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="e5" edge="1" parent="1" source="telemetry" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" target="lgtm" value="OTLP HTTP">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="e6" edge="1" parent="1" source="lgtm" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="grafana" value="query / alert">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="e7" edge="1" parent="1" source="grafana" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" target="healer" value="notification route delivers to healer and email">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="e8" edge="1" parent="1" source="healer" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" target="api" value="authenticated override">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+                <mxCell id="e9" edge="1" parent="1" source="grafana" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" target="smtp" value="email route">
+                    <mxGeometry relative="1" as="geometry" />
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

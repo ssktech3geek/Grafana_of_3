@@ -1,0 +1,84 @@
+<mxfile host="65bd71144e">
+    <diagram id="01requestragworkflowdrawio" name="Request and RAG Workflow">
+        <mxGraphModel dx="1571" dy="851" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1650" pageHeight="700" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=26;fontStyle=1;fontColor=#17365D;" value="Request and RAG Workflow" vertex="1">
+                    <mxGeometry height="42" width="1590" x="30" y="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="subtitle" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontColor=#555555;whiteSpace=wrap;" value="The same RAG preparation is used by standard and streaming endpoints; blocked injections exit before retrieval." vertex="1">
+                    <mxGeometry height="44" width="1586" x="32" y="67" as="geometry"/>
+                </mxCell>
+                <mxCell id="request" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;spacing=8;align=center;verticalAlign=middle;" value="&lt;div style=&quot;font-weight:bold&quot;&gt;Client request&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;question ? user_id ? feature&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="105" width="220" x="40" y="220" as="geometry"/>
+                </mxCell>
+                <mxCell id="validate" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;spacing=8;align=center;verticalAlign=middle;" value="&lt;div style=&quot;font-weight:bold&quot;&gt;FastAPI validation&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;/ask or /ask/stream&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="105" width="220" x="300" y="220" as="geometry"/>
+                </mxCell>
+                <mxCell id="guard" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;spacing=8;align=center;verticalAlign=middle;" value="&lt;div style=&quot;font-weight:bold&quot;&gt;Prompt guard&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;pattern scan&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="105" width="220" x="560" y="220" as="geometry"/>
+                </mxCell>
+                <mxCell id="block" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;spacing=8;align=center;verticalAlign=middle;" value="&lt;div style=&quot;font-weight:bold&quot;&gt;Match found&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;HTTP 400 ? blocked metric&lt;br&gt;no provider call&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="105" width="220" x="560" y="430" as="geometry"/>
+                </mxCell>
+                <mxCell id="retrieve" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#4f9d8b;fontSize=14;spacing=8;align=center;verticalAlign=middle;" value="&lt;div style=&quot;font-weight:bold&quot;&gt;rag.retrieval&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;Chroma search ? top-k ? threshold&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="105" width="220" x="820" y="220" as="geometry"/>
+                </mxCell>
+                <mxCell id="prompt" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#4f9d8b;fontSize=14;spacing=8;align=center;verticalAlign=middle;" value="&lt;div style=&quot;font-weight:bold&quot;&gt;rag.prompt_build&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;context cap ? prompt version&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="105" width="220" x="1080" y="220" as="geometry"/>
+                </mxCell>
+                <mxCell id="generate" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;spacing=8;align=center;verticalAlign=middle;" value="&lt;div style=&quot;font-weight:bold&quot;&gt;rag.generation&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;OpenAI ? optional Grok fallback&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="105" width="220" x="1340" y="220" as="geometry"/>
+                </mxCell>
+                <mxCell id="judge" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;spacing=8;align=center;verticalAlign=middle;" value="&lt;div style=&quot;font-weight:bold&quot;&gt;Async sampled rag.judge&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;faithfulness score&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="105" width="220" x="1080" y="450" as="geometry"/>
+                </mxCell>
+                <mxCell id="response" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;spacing=8;align=center;verticalAlign=middle;" value="&lt;div style=&quot;font-weight:bold&quot;&gt;Response / SSE done&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;answer ? sources ? usage ? trace_id&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="105" width="220" x="1340" y="540" as="geometry"/>
+                </mxCell>
+                <mxCell id="feedback" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;spacing=8;align=center;verticalAlign=middle;" value="&lt;div style=&quot;font-weight:bold&quot;&gt;Optional POST /feedback&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;linked to original trace&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="105" width="220" x="820" y="450" as="geometry"/>
+                </mxCell>
+                <mxCell id="e0" edge="1" parent="1" source="request" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" target="validate" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e1" edge="1" parent="1" source="validate" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" target="guard" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e2" edge="1" parent="1" source="guard" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#b85450;fontSize=12;labelBackgroundColor=#ffffff;" target="block" value="pattern detected">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e3" edge="1" parent="1" source="guard" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" target="retrieve" value="clear">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e4" edge="1" parent="1" source="retrieve" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" target="prompt" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e5" edge="1" parent="1" source="prompt" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" target="generate" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e6" edge="1" parent="1" source="generate" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" target="response" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e7" edge="1" parent="1" source="generate" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" target="judge" value="sampled">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1320" y="272.5"/>
+                            <mxPoint x="1320" y="502.5"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e8" edge="1" parent="1" source="response" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" target="feedback" value="request_id">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1190" y="592.5"/>
+                            <mxPoint x="1190" y="600"/>
+                            <mxPoint x="930" y="600"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

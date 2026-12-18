@@ -41,6 +41,8 @@ class Recorder:
     def __init__(self) -> None:
         m = metrics.get_meter("llm-flight-recorder", "1.0.0")
         self.requests = m.create_counter("llm_requests", description="/ask requests by outcome")
+        self.latency = m.create_histogram("llm_latency", unit="s", description="End-to-end LLM request latency",
+                                          explicit_bucket_boundaries_advisory=SECONDS)
         self.duration = m.create_histogram("llm_request_duration", unit="s", description="End-to-end /ask latency",
                                            explicit_bucket_boundaries_advisory=SECONDS)
         self.call_duration = m.create_histogram("llm_call_duration", unit="s", description="Single LLM call latency",
@@ -60,6 +62,8 @@ class Recorder:
                                   description="Configured daily budget in USD")
         self.ttft = m.create_histogram("llm_ttft", unit="s", description="Time to first token (streaming)",
                                        explicit_bucket_boundaries_advisory=SECONDS)
+        self.prompt_size = m.create_histogram("llm_prompt_size", description="Prepared prompt size in characters",
+                                               explicit_bucket_boundaries_advisory=[500, 1000, 2000, 3000, 5000, 8000, 12000, 20000, 30000])
         self.tps = m.create_histogram("llm_output_tokens_per_second", description="Streaming output speed",
                                       explicit_bucket_boundaries_advisory=[5, 10, 20, 40, 80, 160, 320])
         self.fallbacks = m.create_counter("llm_fallbacks", description="Calls routed to the fallback model")
@@ -77,10 +81,11 @@ class Recorder:
         from . import overrides  # local import avoids a circular dependency
         yield Observation(len(overrides.snapshot()))
 
-    def request(self, l: Labels, status: str, error_type: str, seconds: float) -> None:
-        a = l.attrs(status=status, error_type=error_type or "none")
+    def request(self, l: Labels, status: str, error_type: str, seconds: float, endpoint: str = "/ask") -> None:
+        a = l.attrs(status=status, error_type=error_type or "none", endpoint=endpoint)
         self.requests.add(1, a)
         self.duration.record(seconds, a)
+        self.latency.record(seconds, a)
 
     def call(self, l: Labels, kind: str, ok: bool, seconds: float) -> None:
         self.call_duration.record(seconds, l.attrs(kind=kind, status="ok" if ok else "error"))
@@ -90,7 +95,7 @@ class Recorder:
         self.tokens.add(tout, l.attrs(kind=kind, type="output"))
 
     def cost_add(self, l: Labels, kind: str, usd: float) -> None:
-        self.cost.add(usd, l.attrs(kind=kind))
+        self.cost.add(usd, l.attrs(kind="waste" if kind == "waste" else "normal"))
 
     def retry(self, l: Labels, error_type: str) -> None:
         self.retries.add(1, l.attrs(error_type=error_type))
@@ -114,10 +119,10 @@ class Recorder:
         self.tps.record(tokens_per_s, l.attrs())
 
     def fallback(self, l: Labels, reason: str) -> None:
-        self.fallbacks.add(1, l.attrs(reason=reason))
+        self.fallbacks.add(1, l.attrs(from_model="openai", to_model="grok", reason=reason))
 
     def injection_seen(self, l: Labels, pattern: str, action: str) -> None:
-        self.injection.add(1, l.attrs(pattern=pattern, action=action))
+        self.injection.add(1, {"status": action, "user_id": l.user_id, "pattern": pattern})
 
     def ungrounded_answer(self, l: Labels) -> None:
         self.ungrounded.add(1, l.attrs())

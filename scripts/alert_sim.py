@@ -5,6 +5,7 @@ webhooks to the healer. Lets you test self-healing without waiting on Grafana's 
 """
 import argparse
 import glob
+import os
 import time
 from pathlib import Path
 
@@ -27,7 +28,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--prom", default="http://localhost:9090")
     ap.add_argument("--healer", default="http://localhost:9000")
-    ap.add_argument("--token", default="change-me-healer-token")
+    ap.add_argument("--token", default=os.getenv("HEALER_TOKEN", ""))
     ap.add_argument("--interval", type=float, default=10)
     ap.add_argument("--for-scale", type=float, default=0.5, help="multiply each rule's 'for' (0.5 = twice as fast)")
     ap.add_argument("--duration", type=float, default=0, help="seconds, 0 = forever")

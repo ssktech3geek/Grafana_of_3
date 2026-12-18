@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" modified="2026-12-18T04:45:36.828507+00:00" agent="Codex" version="24.7.17" type="device">
+  <diagram id="03promptinjectionguarddrawio" name="Prompt Injection Guard">
+    <mxGraphModel dx="1650" dy="650" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1650" pageHeight="650" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Prompt Injection Guard" style="text;html=1;align=left;verticalAlign=middle;fontSize=26;fontStyle=1;fontColor=#17365D;" vertex="1" parent="1">
+          <mxGeometry x="30" y="20" width="1590" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Incoming attack patterns are blocked before retrieval and LLM calls." style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontColor=#555555;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="32" y="67" width="1586" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="input" value="&lt;div style=&quot;font-weight:bold&quot;&gt;Incoming question&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;POST /ask or /ask/stream&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;spacing=8;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="50" y="260" width="220" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="patterns" value="&lt;div style=&quot;font-weight:bold&quot;&gt;Pattern detector&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;ignore instructions ? reveal prompt&lt;br&gt;role override ? exfiltration&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;spacing=8;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="360" y="260" width="220" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="branch" value="&lt;div style=&quot;font-weight:bold&quot;&gt;Pattern match?&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;spacing=8;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="690" y="260" width="220" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="blocked" value="&lt;div style=&quot;font-weight:bold&quot;&gt;BLOCKED&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;HTTP 400 JSON / SSE error&lt;br&gt;trace records security.action&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;spacing=8;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="150" width="220" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="counter" value="&lt;div style=&quot;font-weight:bold&quot;&gt;llm_prompt_injection_total&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;status ? user_id ? pattern&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#4f9d8b;fontSize=14;spacing=8;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1300" y="150" width="220" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="continue" value="&lt;div style=&quot;font-weight:bold&quot;&gt;Continue to RAG&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;retrieval ? prompt ? LLM&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;spacing=8;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="390" width="220" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="rule" value="&lt;div style=&quot;font-weight:bold&quot;&gt;Alerting note&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;Provisioned alert and healer selectors now match emitted status=blocked|passed. A firing alert routes to the security playbook; guard block mode is a timed override.&lt;/div&gt;" style="shape=note;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;spacing=8;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1300" y="390" width="280" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="input" target="patterns">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="patterns" target="branch">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="yes" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#b85450;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="branch" target="blocked">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="blocked" target="counter">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="no" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#82b366;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="branch" target="continue">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="alert routes blocked and passed detections" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#d6b656;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="counter" target="rule">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
