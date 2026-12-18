@@ -60,14 +60,14 @@ def quality() -> None:
     p("Thumbs-up rate", "stat", 4, 0, 4, 4, [f"sum(rate({UP}[15m])) / sum(rate(llm_feedback_total{{{F}}}[15m]))"], "percentunit", decimals=0)
     p("Empty-retrieval rate", "stat", 8, 0, 4, 4, [f"100*(sum(rate(llm_retrieval_empty_total{{{F}}}[5m])) or vector(0))/sum(rate({REQ}[5m]))"], "percent", decimals=0)
     p("Ungrounded answer rate", "stat", 12, 0, 4, 4, [f'100*(sum(rate(llm_ungrounded_answers_total{{{F}}}[5m])) or vector(0))/sum(rate(llm_requests_total{{{F},status="ok"}}[5m]))'], "percent", decimals=0)
-    p("Injections passed / min", "stat", 16, 0, 4, 4, ['sum(rate(llm_prompt_injection_total{action="passed"}[2m]))*60 or vector(0)'], decimals=1, thresholds=[(None, "green"), (3, "red")])
-    p("Injections blocked / min", "stat", 20, 0, 4, 4, ['sum(rate(llm_prompt_injection_total{action="blocked"}[2m]))*60 or vector(0)'], decimals=1)
+    p("Injections passed / min", "stat", 16, 0, 4, 4, ['sum(rate(llm_prompt_injection_total{status="passed"}[2m]))*60 or vector(0)'], decimals=1, thresholds=[(None, "green"), (3, "red")])
+    p("Injections blocked / min", "stat", 20, 0, 4, 4, ['sum(rate(llm_prompt_injection_total{status="blocked"}[2m]))*60 or vector(0)'], decimals=1)
     p("Faithfulness by prompt_version", "timeseries", 0, 4, 8, 8, [(f"sum by (prompt_version)(rate(llm_judge_faithfulness_sum{{{F}}}[10m]))/sum by (prompt_version)(rate(llm_judge_faithfulness_count{{{F}}}[10m]))", "{{prompt_version}}")])
     p("Thumbs-up rate by prompt_version", "timeseries", 8, 4, 8, 8, [(f"sum by (prompt_version)(rate({UP}[10m])) / sum by (prompt_version)(rate(llm_feedback_total{{{F}}}[10m]))", "{{prompt_version}}")], "percentunit")
     p("p95 latency by prompt_version", "timeseries", 16, 4, 8, 8, [(hq(0.95, "llm_request_duration_seconds", ",prompt_version"), "{{prompt_version}}")], "s")
     p("Avg top-1 similarity", "timeseries", 0, 12, 8, 8, [f"sum(rate(llm_retrieval_top_similarity_sum{{{F}}}[5m]))/sum(rate(llm_retrieval_top_similarity_count{{{F}}}[5m]))"])
     p("Empty retrieval and ungrounded answers / min", "timeseries", 8, 12, 8, 8, [(f"sum(rate(llm_retrieval_empty_total{{{F}}}[2m]))*60", "empty retrieval"), (f"sum(rate(llm_ungrounded_answers_total{{{F}}}[2m]))*60", "ungrounded answers")])
-    p("Prompt injections / min by pattern and action", "timeseries", 16, 12, 8, 8, [("sum by (pattern, action)(rate(llm_prompt_injection_total[2m]))*60", "{{pattern}} ({{action}})")])
+    p("Prompt injections / min by pattern and status", "timeseries", 16, 12, 8, 8, [("sum by (pattern, status)(rate(llm_prompt_injection_total[2m]))*60", "{{pattern}} ({{status}})")])
     p("Judged answers / min", "timeseries", 0, 20, 8, 8, [f"sum(rate(llm_judge_faithfulness_count{{{F}}}[5m]))*60"], desc="~20% of answers are sampled by the judge.")
     write("fr-quality", "LLM Flight Recorder: Quality and Safety", g)
 
@@ -77,7 +77,8 @@ def traces() -> None:
     items = [("Recent requests", q(' && name = "rag.ask"')), ("Failed requests", q(' && name = "rag.ask" && status = error')),
              ("Slow requests (>3s)", q(' && name = "rag.ask" && duration > 3s')), ("Low faithfulness (judge < 0.5)", q(' && name = "rag.judge" && span.judge.faithfulness < 0.5')),
              ("Runaway loops (iteration > 2)", q(' && name = "rag.generation" && span.rag.loop.iteration > 2')), ("Empty retrieval", q(' && name = "rag.retrieval" && span.rag.empty_retrieval = true')),
-             ("Injection passed", q(' && name = "rag.ask" && span.security.action = "passed"')), ("Healer-fallback calls", q(' && name = "rag.generation" && span.llm.model_used =~ ".*lite.*"'))]
+             ("Injection blocked", q(' && name = "rag.ask" && span.security.action = "blocked"')), ("Injection passed", q(' && name = "rag.ask" && span.security.action = "passed"')),
+             ("Healer-fallback calls", q(' && name = "rag.generation" && span.llm.model_used =~ ".*lite.*"'))]
     g = [trace_table(i + 1, t, (i % 2) * 12, (i // 2) * 8, expr) for i, (t, expr) in enumerate(items)]
     write("fr-traces", "LLM Flight Recorder: Traces", g, variables=False, refresh="30s")
 

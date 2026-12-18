@@ -9,7 +9,16 @@ services:
       - "4318:4318"   # OTLP HTTP
       - "9090:9090"   # Prometheus (needed by alert_sim.py and headline.py)
     environment:
-      HEALER_TOKEN: ${HEALER_TOKEN:-change-me-healer-token}   # expanded inside contact-points.yaml
+      HEALER_TOKEN: ${HEALER_TOKEN:?Set HEALER_TOKEN in .env}
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:?Set GRAFANA_PASSWORD in .env}
+      GF_SMTP_ENABLED: ${GF_SMTP_ENABLED:-false}
+      GF_SMTP_HOST: ${GF_SMTP_HOST:-smtp.gmail.com:587}
+      GF_SMTP_USER: ${GF_SMTP_USER:-}
+      GF_SMTP_PASSWORD: ${GF_SMTP_PASSWORD:-}
+      GF_SMTP_FROM_ADDRESS: ${GF_SMTP_FROM_ADDRESS:-}
+      GF_SMTP_FROM_NAME: ${GF_SMTP_FROM_NAME:-Grafana Observability Healer}
+      ALERT_EMAIL_TO: ${ALERT_EMAIL_TO:-}
     volumes:
       - ./grafana/provisioning/datasources/flight-recorder.yaml:/otel-lgtm/grafana/conf/provisioning/datasources/flight-recorder.yaml:ro
       - ./grafana/provisioning/dashboards/provider.yaml:/otel-lgtm/grafana/conf/provisioning/dashboards/flight-recorder.yaml:ro
@@ -21,11 +30,16 @@ services:
 
   app:
     build: .
+    init: true
     env_file:
       - path: .env
         required: false
     environment:
       OTLP_ENDPOINT: http://lgtm:4318
+      PROMETHEUS_URL: http://lgtm:9090
+      GRAFANA_URL: http://localhost:3000
+      OPENAI_API_KEY: ${OPENAI_API_KEY:?Set OPENAI_API_KEY in .env}
+      GROK_API_KEY: ${GROK_API_KEY:?Set GROK_API_KEY in .env}
       CHROMA_PATH: /data/chroma
     ports:
       - "8000:8000"
@@ -56,6 +70,8 @@ services:
       GRAFANA_URL: http://lgtm:3000
       APP_URL: http://app:8000
       OTLP_ENDPOINT: http://lgtm:4318
+      ADMIN_TOKEN: ${ADMIN_TOKEN:?Set ADMIN_TOKEN in .env}
+      HEALER_TOKEN: ${HEALER_TOKEN:?Set HEALER_TOKEN in .env}
     ports:
       - "9000:9000"   # /status shows incidents and notifications
     depends_on:

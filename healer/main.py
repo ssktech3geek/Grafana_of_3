@@ -24,8 +24,8 @@ def _auth(authorization: str) -> None:
 @app.on_event("startup")
 async def startup() -> None:
     log.info("healer ready: mode=%s playbooks=%s", cfg.mode, sorted(PLAYBOOKS))
-    if cfg.webhook_token == "change-me-healer-token":
-        log.warning("HEALER_TOKEN is the default; set a real one in .env")
+    if not cfg.webhook_token:
+        log.warning("HEALER_TOKEN is unset; webhook requests will be rejected")
 
 
 @app.get("/health")

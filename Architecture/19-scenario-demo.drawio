@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-18T04:45:36.897580+00:00" agent="Codex" version="24.7.17" type="device">
+  <diagram id="19scenariodemodrawio" name="Scenario: demo">
+    <mxGraphModel dx="1550" dy="850" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1550" pageHeight="850" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="Scenario: demo" style="text;html=1;align=left;verticalAlign=middle;fontSize=26;fontStyle=1;fontColor=#17365D;" vertex="1" parent="1">
+          <mxGeometry x="30" y="20" width="1490" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitle" value="Short guided sequence in the load generator; each phase reuses POST /ask." style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontColor=#555555;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="32" y="67" width="1486" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="p0" value="&lt;div style=&quot;font-weight:bold&quot;&gt;normal&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;45 sec&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;spacing=8;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="25" y="210" width="215" height="125" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1" value="&lt;div style=&quot;font-weight:bold&quot;&gt;slow&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;50 sec&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;spacing=8;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="270" y="210" width="215" height="125" as="geometry"/>
+        </mxCell>
+        <mxCell id="p2" value="&lt;div style=&quot;font-weight:bold&quot;&gt;normal&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;25 sec&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;spacing=8;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="515" y="210" width="215" height="125" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3" value="&lt;div style=&quot;font-weight:bold&quot;&gt;bad_retrieval&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;60 sec&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#4f9d8b;fontSize=14;spacing=8;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="760" y="210" width="215" height="125" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4" value="&lt;div style=&quot;font-weight:bold&quot;&gt;normal&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;25 sec&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;spacing=8;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1005" y="210" width="215" height="125" as="geometry"/>
+        </mxCell>
+        <mxCell id="p5" value="&lt;div style=&quot;font-weight:bold&quot;&gt;runaway&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;45 sec&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;spacing=8;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1250" y="210" width="215" height="125" as="geometry"/>
+        </mxCell>
+        <mxCell id="p6" value="&lt;div style=&quot;font-weight:bold&quot;&gt;normal&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;30 sec&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;spacing=8;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1250" y="430" width="215" height="125" as="geometry"/>
+        </mxCell>
+        <mxCell id="note" value="&lt;div style=&quot;font-weight:bold&quot;&gt;Total scripted duration is 280 seconds, plus request drain time. The slow phase lasts 50 seconds, shorter than the p95 alert for:1m; this demo is an observability tour, not a guarantee that every alert fires.&lt;/div&gt;" style="shape=note;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;spacing=8;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="80" y="690" width="1320" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="e0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="p0" target="p1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="p1" target="p2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="p2" target="p3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="p3" target="p4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="p4" target="p5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="p5" target="p6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

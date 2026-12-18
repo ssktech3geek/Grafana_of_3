@@ -40,6 +40,8 @@ class Settings:
     llm_provider: str
     llm_base_url: str
     llm_api_key: str
+    grok_api_key: str
+    grok_api_base: str
     llm_model: str
     llm_fallback_model: str
     llm_reasoning_effort: str
@@ -72,14 +74,9 @@ class Settings:
     default_price_in: float
     default_price_out: float
 
-    @property
-    def is_mock(self) -> bool:
-        return self.llm_provider == "mock"
-
-
 def load() -> Settings:
-    provider = _s("LLM_PROVIDER", "mock").lower()
-    model = _s("LLM_MODEL", "") or ("mock-llm" if provider == "mock" else "gemini-3.8-flash")
+    provider = "openai"
+    model = _s("OPENAI_MODEL", "gpt-4o-mini")
     emb = _s("EMBEDDINGS", "default").lower()
     return Settings(
         service_name=_s("SERVICE_NAME", "llm-flight-recorder"),
@@ -87,22 +84,24 @@ def load() -> Settings:
         telemetry_enabled=_b("TELEMETRY_ENABLED", True),
         otlp_endpoint=_s("OTLP_ENDPOINT", "http://localhost:4318"),
         llm_provider=provider,
-        llm_base_url=_s("LLM_BASE_URL", ""),
-        llm_api_key=_s("LLM_API_KEY", ""),
+        llm_base_url="",
+        llm_api_key=_s("OPENAI_API_KEY", ""),
+        grok_api_key=_s("GROK_API_KEY", ""),
+        grok_api_base=_s("GROK_API_BASE", "https://api.x.ai/v1"),
         llm_model=model,
-        llm_fallback_model=_s("LLM_FALLBACK_MODEL", "") or ("mock-llm-lite" if provider == "mock" else ""),
+        llm_fallback_model=_s("GROK_MODEL", "grok-2"),
         llm_reasoning_effort=_s("LLM_REASONING_EFFORT", ""),
-        auto_fallback=_b("AUTO_FALLBACK", False),
+        auto_fallback=_b("AUTO_FALLBACK", True),
         retry_backoff_s=_f("RETRY_BACKOFF_S", 0.4),
-        admin_token=_s("ADMIN_TOKEN", "change-me-admin-token"),
-        guard_mode=_s("GUARD_MODE", "flag").lower(),
+        admin_token=_s("ADMIN_TOKEN", ""),
+        guard_mode=_s("GUARD_MODE", "block").lower(),
         strict_grounding=_b("STRICT_GROUNDING", False),
         max_context_chars=_i("MAX_CONTEXT_CHARS", 0),
         llm_temperature=_f("LLM_TEMPERATURE", 0.2),
         llm_timeout_s=_f("LLM_TIMEOUT_S", 30),
         llm_max_retries=_i("LLM_MAX_RETRIES", 2),
         max_output_tokens=_i("MAX_OUTPUT_TOKENS", 500),
-        judge_mode=_s("JUDGE_MODE", "auto").lower(),
+        judge_mode=_s("JUDGE_MODE", "llm").lower(),
         judge_model=_s("JUDGE_MODEL", "") or model,
         judge_sample_rate=_f("JUDGE_SAMPLE_RATE", 0.2),
         embeddings=emb,

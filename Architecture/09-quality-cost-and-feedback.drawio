@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-18T04:45:36.854391+00:00" agent="Codex" version="24.7.17" type="device">
+  <diagram id="09qualitycostandfeedbackdrawio" name="Quality Evaluation, Cost, and Feedback">
+    <mxGraphModel dx="1780" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1780" pageHeight="760" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="Quality Evaluation, Cost, and Feedback" style="text;html=1;align=left;verticalAlign=middle;fontSize=26;fontStyle=1;fontColor=#17365D;" vertex="1" parent="1">
+          <mxGeometry x="30" y="20" width="1720" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitle" value="Successful answers record provider usage and estimated cost; sampled judge calls and explicit user feedback add quality signals." style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontColor=#555555;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="32" y="67" width="1716" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="answer" value="&lt;div style=&quot;font-weight:bold&quot;&gt;Successful RAG answer&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;usage + request_id&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;spacing=8;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="50" y="290" width="220" height="105" as="geometry"/>
+        </mxCell>
+        <mxCell id="usage" value="&lt;div style=&quot;font-weight:bold&quot;&gt;Usage accounting&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;input/output tokens&lt;br&gt;price estimate per model&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#4f9d8b;fontSize=14;spacing=8;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="350" y="150" width="220" height="105" as="geometry"/>
+        </mxCell>
+        <mxCell id="cost" value="&lt;div style=&quot;font-weight:bold&quot;&gt;llm_cost_dollars_total&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;normal / waste&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;spacing=8;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="650" y="150" width="220" height="105" as="geometry"/>
+        </mxCell>
+        <mxCell id="judgeGate" value="&lt;div style=&quot;font-weight:bold&quot;&gt;Judge sample gate&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;JUDGE_SAMPLE_RATE&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;spacing=8;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="350" y="390" width="220" height="105" as="geometry"/>
+        </mxCell>
+        <mxCell id="judge" value="&lt;div style=&quot;font-weight:bold&quot;&gt;Async rag.judge&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;faithfulness 0?1&lt;br&gt;child of original trace&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;spacing=8;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="650" y="390" width="220" height="105" as="geometry"/>
+        </mxCell>
+        <mxCell id="feedback" value="&lt;div style=&quot;font-weight:bold&quot;&gt;POST /feedback&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;request_id + up/down&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;spacing=8;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="350" y="600" width="220" height="105" as="geometry"/>
+        </mxCell>
+        <mxCell id="metric" value="&lt;div style=&quot;font-weight:bold&quot;&gt;Faithfulness + feedback&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;Prometheus / Tempo&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#4f9d8b;fontSize=14;spacing=8;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="950" y="390" width="220" height="105" as="geometry"/>
+        </mxCell>
+        <mxCell id="dashboard" value="&lt;div style=&quot;font-weight:bold&quot;&gt;fr-quality ? fr-cost&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;alerts on low quality / burn rate&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;spacing=8;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1250" y="390" width="220" height="105" as="geometry"/>
+        </mxCell>
+        <mxCell id="note" value="&lt;div style=&quot;font-weight:bold&quot;&gt;Judge span may be absent because evaluation is sampled and runs asynchronously. Costs are shadow estimates, not billing records.&lt;/div&gt;" style="shape=note;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;spacing=8;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="950" y="600" width="500" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="e0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="answer" target="usage">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="usage" target="cost">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="answer" target="judgeGate">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="sampled" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="judgeGate" target="judge">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="answer" target="feedback">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="judge" target="metric">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="feedback" target="metric">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="cost" target="dashboard">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="metric" target="dashboard">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="metric" target="note">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -188,7 +188,7 @@ groups:
             - 0.7
         refId: C
   - uid: fr-prompt-injection
-    title: Prompt injection getting through
+    title: Prompt injection attempts detected
     condition: C
     for: 30s
     noDataState: OK
@@ -199,10 +199,10 @@ groups:
       app: llm-flight-recorder
       playbook: security
     annotations:
-      summary: 'Prompt-injection attempts passing the guard: {{ printf "%.1f" $$values.B.Value }} per minute'
-      description: Requests matching an injection pattern that were answered (guard in flag mode).
-      probable_cause: 'Someone is probing the assistant (instruction override, system-prompt leak, exfiltration). The model may obey: see rag.ask attribute security.injection_pattern.'
-      suggested_fix: Set GUARD_MODE=block, throttle the offending user_id, review { name = "rag.ask" && span.security.action = "passed" } and extend app/guard.py PATTERNS.
+      summary: 'Prompt-injection attempts detected: {{ printf "%.1f" $$values.B.Value }} per minute'
+      description: Requests matching injection patterns; passed attempts cause the healer to switch the guard to block mode.
+      probable_cause: Someone is probing the assistant (instruction override, system-prompt leak, exfiltration). Review the pattern and user_id labels and the matching rag.ask trace.
+      suggested_fix: Review { name = "rag.ask" && span.security.action = "blocked" }; the healer reasserts block mode and throttles a dominant source user.
       dashboard: /d/fr-quality
       healer: auto-repair playbook 'security' is notified by webhook
     data:
@@ -213,7 +213,7 @@ groups:
       datasourceUid: fr-prometheus
       model:
         datasource: *id002
-        expr: sum(rate(llm_prompt_injection_total{action="passed"}[2m])) * 60
+        expr: sum(rate(llm_prompt_injection_total{status=~"blocked|passed"}[2m])) * 60
         instant: true
         intervalMs: 1000
         maxDataPoints: 43200
@@ -245,4 +245,240 @@ groups:
             type: gt
             params:
             - 3
+        refId: C
+  - uid: fr-empty-retrieval
+    title: Empty retrieval rate high
+    condition: C
+    for: 30s
+    noDataState: OK
+    execErrState: OK
+    isPaused: false
+    labels:
+      severity: warning
+      app: llm-flight-recorder
+      playbook: grounding
+    annotations:
+      summary: Empty retrieval rate is {{ printf "%.2f" $$values.B.Value }}
+      description: A high fraction of requests returned no supporting passages.
+      probable_cause: Retrieval query, index, embeddings, or similarity threshold is not finding evidence.
+      suggested_fix: The healer enables strict grounding so empty retrieval abstains safely; re-index or tune retrieval to fix the root cause.
+      dashboard: /d/fr-quality
+      healer: auto-repair playbook 'grounding' is notified by webhook
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: fr-prometheus
+      model:
+        datasource: *id002
+        expr: (sum(rate(llm_retrieval_empty_total[2m])) or vector(0)) / sum(rate(llm_requests_total[2m]))
+        instant: true
+        intervalMs: 1000
+        maxDataPoints: 43200
+        refId: A
+    - refId: B
+      datasourceUid: __expr__
+      relativeTimeRange:
+        from: 0
+        to: 0
+      model:
+        datasource: *id001
+        type: reduce
+        expression: A
+        reducer: last
+        settings:
+          mode: dropNN
+        refId: B
+    - refId: C
+      datasourceUid: __expr__
+      relativeTimeRange:
+        from: 0
+        to: 0
+      model:
+        datasource: *id001
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 0.25
+        refId: C
+  - uid: fr-rate-limit-fallback
+    title: Primary rate limits causing fallback
+    condition: C
+    for: 30s
+    noDataState: OK
+    execErrState: OK
+    isPaused: false
+    labels:
+      severity: warning
+      app: llm-flight-recorder
+      playbook: fallback
+    annotations:
+      summary: Primary rate limits are routing requests to Grok
+      description: Rate-limit fallback events per second over 2 minutes.
+      probable_cause: OpenAI is throttling requests; retrying every request adds latency.
+      suggested_fix: The healer temporarily routes directly to the fallback model and verifies successful requests.
+      dashboard: /d/fr-overview
+      healer: auto-repair playbook 'fallback' is notified by webhook
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: fr-prometheus
+      model:
+        datasource: *id002
+        expr: sum(rate(llm_fallbacks_total{reason="rate_limit"}[2m]))
+        instant: true
+        intervalMs: 1000
+        maxDataPoints: 43200
+        refId: A
+    - refId: B
+      datasourceUid: __expr__
+      relativeTimeRange:
+        from: 0
+        to: 0
+      model:
+        datasource: *id001
+        type: reduce
+        expression: A
+        reducer: last
+        settings:
+          mode: dropNN
+        refId: B
+    - refId: C
+      datasourceUid: __expr__
+      relativeTimeRange:
+        from: 0
+        to: 0
+      model:
+        datasource: *id001
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 0.1
+        refId: C
+  - uid: fr-prompt-size
+    title: Prompt size is excessive
+    condition: C
+    for: 30s
+    noDataState: OK
+    execErrState: OK
+    isPaused: false
+    labels:
+      severity: warning
+      app: llm-flight-recorder
+      playbook: prompt_size
+    annotations:
+      summary: p95 prompt size exceeds 5,000 characters
+      description: p95 prepared prompt size measured before provider calls.
+      probable_cause: A huge user prompt, retrieved context, or prompt template is increasing token and latency costs.
+      suggested_fix: The healer temporarily caps context to 3,000 characters and verifies prompt size falls.
+      dashboard: /d/fr-cost
+      healer: auto-repair playbook 'prompt_size' is notified by webhook
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: fr-prometheus
+      model:
+        datasource: *id002
+        expr: histogram_quantile(0.95, sum by (le)(rate(llm_prompt_size_bucket[2m])))
+        instant: true
+        intervalMs: 1000
+        maxDataPoints: 43200
+        refId: A
+    - refId: B
+      datasourceUid: __expr__
+      relativeTimeRange:
+        from: 0
+        to: 0
+      model:
+        datasource: *id001
+        type: reduce
+        expression: A
+        reducer: last
+        settings:
+          mode: dropNN
+        refId: B
+    - refId: C
+      datasourceUid: __expr__
+      relativeTimeRange:
+        from: 0
+        to: 0
+      model:
+        datasource: *id001
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 5000
+        refId: C
+  - uid: fr-runaway-loop
+    title: Runaway generation loop detected
+    condition: C
+    for: 30s
+    noDataState: OK
+    execErrState: OK
+    isPaused: false
+    labels:
+      severity: critical
+      app: llm-flight-recorder
+      playbook: loop_guard
+    annotations:
+      summary: More than 1.5 waste generation calls per request
+      description: Waste generation calls divided by request volume.
+      probable_cause: A runaway multi-call generation loop is consuming latency and budget.
+      suggested_fix: The healer temporarily caps generation iterations to 2 and verifies waste calls fall.
+      dashboard: /d/fr-cost
+      healer: auto-repair playbook 'loop_guard' is notified by webhook
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 600
+        to: 0
+      datasourceUid: fr-prometheus
+      model:
+        datasource: *id002
+        expr: (sum(rate(llm_call_duration_seconds_count{kind="waste",status="ok"}[2m])) or vector(0)) / sum(rate(llm_requests_total[2m]))
+        instant: true
+        intervalMs: 1000
+        maxDataPoints: 43200
+        refId: A
+    - refId: B
+      datasourceUid: __expr__
+      relativeTimeRange:
+        from: 0
+        to: 0
+      model:
+        datasource: *id001
+        type: reduce
+        expression: A
+        reducer: last
+        settings:
+          mode: dropNN
+        refId: B
+    - refId: C
+      datasourceUid: __expr__
+      relativeTimeRange:
+        from: 0
+        to: 0
+      model:
+        datasource: *id001
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 1.5
         refId: C

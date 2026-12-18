@@ -1,0 +1,77 @@
+<mxfile host="65bd71144e">
+    <diagram id="06streamingandttftdrawio" name="Streaming and Time to First Token">
+        <mxGraphModel dx="1556" dy="1021" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1550" pageHeight="720" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=26;fontStyle=1;fontColor=#17365D;" value="Streaming and Time to First Token" vertex="1">
+                    <mxGeometry height="42" width="1490" x="30" y="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="subtitle" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontColor=#555555;whiteSpace=wrap;" value="POST /ask/stream emits server-sent events; TTFT is only recorded for successful streaming responses that produce a first token." vertex="1">
+                    <mxGeometry height="44" width="1486" x="32" y="67" as="geometry"/>
+                </mxCell>
+                <mxCell id="client" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;spacing=8;align=center;verticalAlign=middle;" value="&lt;div style=&quot;font-weight:bold&quot;&gt;Client calls&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;POST /ask/stream&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="105" width="220" x="50" y="280" as="geometry"/>
+                </mxCell>
+                <mxCell id="sse" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;spacing=8;align=center;verticalAlign=middle;" value="&lt;div style=&quot;font-weight:bold&quot;&gt;StreamingResponse&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;text/event-stream&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="105" width="220" x="350" y="280" as="geometry"/>
+                </mxCell>
+                <mxCell id="prep" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#4f9d8b;fontSize=14;spacing=8;align=center;verticalAlign=middle;" value="&lt;div style=&quot;font-weight:bold&quot;&gt;Shared guard + RAG&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;retrieval ? prompt build&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="105" width="220" x="650" y="280" as="geometry"/>
+                </mxCell>
+                <mxCell id="stream" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;spacing=8;align=center;verticalAlign=middle;" value="&lt;div style=&quot;font-weight:bold&quot;&gt;stream_chat&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;provider stream chunks&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="105" width="220" x="950" y="280" as="geometry"/>
+                </mxCell>
+                <mxCell id="first" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;spacing=8;align=center;verticalAlign=middle;" value="&lt;div style=&quot;font-weight:bold&quot;&gt;First content chunk&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;record llm_ttft&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="105" width="220" x="1230" y="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="final" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;spacing=8;align=center;verticalAlign=middle;" value="&lt;div style=&quot;font-weight:bold&quot;&gt;Usage chunk / end&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;record tokens ? cost ? TPS&lt;br&gt;SSE done event&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="105" width="220" x="1230" y="400" as="geometry"/>
+                </mxCell>
+                <mxCell id="dashboard" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#4f9d8b;fontSize=14;spacing=8;align=center;verticalAlign=middle;" value="&lt;div style=&quot;font-weight:bold&quot;&gt;fr-main&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;TTFT p95 panel&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="105" width="220" x="950" y="540" as="geometry"/>
+                </mxCell>
+                <mxCell id="note" parent="1" style="shape=note;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;spacing=8;align=left;verticalAlign=middle;" value="&lt;div style=&quot;font-weight:bold&quot;&gt;Bundled loadgen currently sends only POST /ask, so its scenarios do not create TTFT samples. Use curl.exe against /ask/stream to exercise this path.&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="120" width="500" x="350" y="520" as="geometry"/>
+                </mxCell>
+                <mxCell id="e0" edge="1" parent="1" source="client" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" target="sse" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e1" edge="1" parent="1" source="sse" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" target="prep" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e2" edge="1" parent="1" source="prep" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" target="stream" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e3" edge="1" parent="1" source="stream" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" target="first" value="first token">
+                    <mxGeometry relative="1" x="-0.1374" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1380" y="332.5"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e4" edge="1" parent="1" source="stream" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" target="final" value="completion">
+                    <mxGeometry relative="1" x="-0.1423" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1380" y="332.5"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e5" edge="1" parent="1" source="first" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" target="dashboard" value="">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1490" y="202.5"/>
+                            <mxPoint x="1490" y="592.5"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e6" edge="1" parent="1" source="final" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" target="dashboard" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e7" edge="1" parent="1" source="client" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" target="note" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

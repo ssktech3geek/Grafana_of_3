@@ -55,4 +55,4 @@ async def stream_rag(question: str, labels: Labels, chaos_mode: str | None) -> A
             err = exc.error_type
             yield sse("error", {"error": exc.error_type, "message": str(exc), "trace_id": trace_id})
         finally:
-            rec().request(labels, status, err, time.perf_counter() - start)
+            rec().request(labels, status, err, time.perf_counter() - start, endpoint="/ask/stream")

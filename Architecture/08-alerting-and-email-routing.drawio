@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" modified="2026-12-18T04:45:36.849784+00:00" agent="Codex" version="24.7.17" type="device">
+  <diagram id="08alertingandemailroutingdrawi" name="Alert Evaluation and Email Delivery">
+    <mxGraphModel dx="1760" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1760" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Alert Evaluation and Email Delivery" style="text;html=1;align=left;verticalAlign=middle;fontSize=26;fontStyle=1;fontColor=#17365D;" vertex="1" parent="1">
+          <mxGeometry x="30" y="20" width="1700" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Prometheus-backed Grafana alert rules evaluate on a 30-second group interval; notification policies select the email or webhook contact point." style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontColor=#555555;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="32" y="67" width="1696" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="signals" value="&lt;div style=&quot;font-weight:bold&quot;&gt;App metrics&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;Prometheus datasource&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#4f9d8b;fontSize=14;spacing=8;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="280" width="220" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="rules" value="&lt;div style=&quot;font-weight:bold&quot;&gt;Grafana alert rules&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;threshold + for duration&lt;br&gt;Pending ? Firing&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;spacing=8;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="330" y="280" width="220" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="policy" value="&lt;div style=&quot;font-weight:bold&quot;&gt;Notification policy&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;primary receiver: flight-recorder-healer; continue to Email Alerting&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;spacing=8;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="650" y="280" width="220" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="email" value="&lt;div style=&quot;font-weight:bold&quot;&gt;Email contact point&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;SMTP integration&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;spacing=8;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="980" y="180" width="220" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="smtp" value="&lt;div style=&quot;font-weight:bold&quot;&gt;SMTP server&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;credentials from .env&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#4f9d8b;fontSize=14;spacing=8;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1270" y="180" width="220" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="mailbox" value="&lt;div style=&quot;font-weight:bold&quot;&gt;Recipient inbox&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;check spam + delivery history&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;spacing=8;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1530" y="180" width="200" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="webhook" value="&lt;div style=&quot;font-weight:bold&quot;&gt;Healer webhook contact&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;flight-recorder-healer (provisioned)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=14;spacing=8;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="980" y="430" width="220" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="healer" value="&lt;div style=&quot;font-weight:bold&quot;&gt;Healer :9000&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;receives matching firing alerts&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;spacing=8;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1270" y="430" width="220" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="&lt;div style=&quot;font-weight:bold&quot;&gt;Alerts route to the healer; notification continues to the provisioned Email Alerting contact point. Configure SMTP and ALERT_EMAIL_TO in .env.&lt;/div&gt;" style="shape=note;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;spacing=8;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="510" width="750" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="signals" target="rules">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="Firing" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="rules" target="policy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="policy" target="email">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="email" target="smtp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="smtp" target="mailbox">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="if configured" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#666666;fontSize=12;labelBackgroundColor=#ffffff;dashed=1;dashPattern=6 4;" edge="1" parent="1" source="policy" target="webhook">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="webhook" target="healer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="policy" target="note">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

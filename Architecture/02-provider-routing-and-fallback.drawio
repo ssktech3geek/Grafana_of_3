@@ -1,0 +1,91 @@
+<mxfile host="65bd71144e">
+    <diagram id="02providerroutingandfallbackdr" name="Primary-to-Fallback LLM Routing">
+        <mxGraphModel dx="1729" dy="1135" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1730" pageHeight="720" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=26;fontStyle=1;fontColor=#17365D;" value="Primary-to-Fallback LLM Routing" vertex="1">
+                    <mxGeometry height="42" width="1670" x="30" y="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="subtitle" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontColor=#555555;whiteSpace=wrap;" value="OpenAI is primary. Retryable provider failures or an active force_fallback override route generation to xAI Grok." vertex="1">
+                    <mxGeometry height="44" width="1666" x="32" y="67" as="geometry"/>
+                </mxCell>
+                <mxCell id="input" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;spacing=8;align=center;verticalAlign=middle;" value="&lt;div style=&quot;font-weight:bold&quot;&gt;Prepared messages&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;answer / judge / waste&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="105" width="220" x="40" y="300" as="geometry"/>
+                </mxCell>
+                <mxCell id="override" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;spacing=8;align=center;verticalAlign=middle;" value="&lt;div style=&quot;font-weight:bold&quot;&gt;Runtime override?&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;force_fallback active&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="105" width="220" x="320" y="300" as="geometry"/>
+                </mxCell>
+                <mxCell id="primary" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;spacing=8;align=center;verticalAlign=middle;" value="&lt;div style=&quot;font-weight:bold&quot;&gt;OpenAI API&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;OPENAI_MODEL&lt;br&gt;max_completion_tokens&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="105" width="220" x="620" y="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="classify" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;spacing=8;align=center;verticalAlign=middle;" value="&lt;div style=&quot;font-weight:bold&quot;&gt;Classify error&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;429 ? timeout ? connection&lt;br&gt;5xx ? quota/auth&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="105" width="220" x="930" y="180" as="geometry"/>
+                </mxCell>
+                <mxCell id="retry" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;spacing=8;align=center;verticalAlign=middle;" value="&lt;div style=&quot;font-weight:bold&quot;&gt;Retry primary&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;counted backoff attempts&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="105" width="220" x="922" y="445" as="geometry"/>
+                </mxCell>
+                <mxCell id="fallback" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;spacing=8;align=center;verticalAlign=middle;" value="&lt;div style=&quot;font-weight:bold&quot;&gt;xAI Grok API&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;GROK_MODEL ? GROK_API_BASE&lt;br&gt;max_tokens&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="105" width="220" x="1220" y="300" as="geometry"/>
+                </mxCell>
+                <mxCell id="ok" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;spacing=8;align=center;verticalAlign=middle;" value="&lt;div style=&quot;font-weight:bold&quot;&gt;Success&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;text ? token usage ? cost&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="105" width="200" x="1490" y="300" as="geometry"/>
+                </mxCell>
+                <mxCell id="fail" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;spacing=8;align=center;verticalAlign=middle;" value="&lt;div style=&quot;font-weight:bold&quot;&gt;Request error&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;status + trace recorded&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="105" width="220" x="1410" y="550" as="geometry"/>
+                </mxCell>
+                <mxCell id="metrics" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#4f9d8b;fontSize=14;spacing=8;align=center;verticalAlign=middle;" value="&lt;div style=&quot;font-weight:bold&quot;&gt;Routing telemetry&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;llm_fallbacks_total&lt;br&gt;model ? reason ? latency&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="105" width="220" x="630" y="540" as="geometry"/>
+                </mxCell>
+                <mxCell id="e0" edge="1" parent="1" source="input" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" target="override" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e1" edge="1" parent="1" source="override" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" target="primary" value="no">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e2" edge="1" parent="1" source="override" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#9673a6;fontSize=12;labelBackgroundColor=#ffffff;" target="fallback" value="yes">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e3" edge="1" parent="1" source="primary" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#82b366;fontSize=12;labelBackgroundColor=#ffffff;" target="ok" value="success">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e4" edge="1" parent="1" source="primary" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#b85450;fontSize=12;labelBackgroundColor=#ffffff;" target="classify" value="retryable failure">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e5" edge="1" parent="1" source="classify" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" target="retry" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e6" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#d6b656;fontSize=12;labelBackgroundColor=#ffffff;" value="retries left">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="710" y="472.5"/>
+                            <mxPoint x="710" y="205"/>
+                        </Array>
+                        <mxPoint x="920" y="472.5" as="sourcePoint"/>
+                        <mxPoint x="740" y="204.99999999999977" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e7" edge="1" parent="1" source="retry" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#9673a6;fontSize=12;labelBackgroundColor=#ffffff;" target="fallback" value="exhausted">
+                    <mxGeometry relative="1" x="0.0607" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1310" y="562.5"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e8" edge="1" parent="1" source="fallback" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#82b366;fontSize=12;labelBackgroundColor=#ffffff;" target="ok" value="success">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e9" edge="1" parent="1" source="fallback" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#b85450;fontSize=12;labelBackgroundColor=#ffffff;" target="fail" value="failure">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e10" edge="1" parent="1" source="fallback" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4f9d8b;fontSize=12;labelBackgroundColor=#ffffff;" target="metrics" value="count fallback">
+                    <mxGeometry relative="1" x="-0.014" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="730" y="352.5"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-18T04:45:36.881738+00:00" agent="Codex" version="24.7.17" type="device">
+  <diagram id="15scenariohugepromptdrawio" name="Scenario: huge_prompt">
+    <mxGraphModel dx="1510" dy="690" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1510" pageHeight="690" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="Scenario: huge_prompt" style="text;html=1;align=left;verticalAlign=middle;fontSize=26;fontStyle=1;fontColor=#17365D;" vertex="1" parent="1">
+          <mxGeometry x="30" y="20" width="1450" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitle" value="Adds about 24,000 characters of irrelevant filler before prompt construction." style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontColor=#555555;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="32" y="67" width="1446" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="s0" value="&lt;div style=&quot;font-weight:bold&quot;&gt;loadgen&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;X-Chaos: huge_prompt&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;spacing=8;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="35" y="250" width="245" height="135" as="geometry"/>
+        </mxCell>
+        <mxCell id="s1" value="&lt;div style=&quot;font-weight:bold&quot;&gt;retrieve FAQ&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;normal query&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#4f9d8b;fontSize=14;spacing=8;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="330" y="250" width="245" height="135" as="geometry"/>
+        </mxCell>
+        <mxCell id="s2" value="&lt;div style=&quot;font-weight:bold&quot;&gt;append filler&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;~6k estimated tokens&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;spacing=8;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="625" y="250" width="245" height="135" as="geometry"/>
+        </mxCell>
+        <mxCell id="s3" value="&lt;div style=&quot;font-weight:bold&quot;&gt;prompt_build span&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;prompt.chars / prompt.est_tokens&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;spacing=8;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="920" y="250" width="245" height="135" as="geometry"/>
+        </mxCell>
+        <mxCell id="s4" value="&lt;div style=&quot;font-weight:bold&quot;&gt;LLM completion&lt;/div&gt;&lt;div style=&quot;margin-top:6px&quot;&gt;latency + token/cost usage&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;spacing=8;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1215" y="250" width="245" height="135" as="geometry"/>
+        </mxCell>
+        <mxCell id="note" value="&lt;div style=&quot;font-weight:bold&quot;&gt;Expected: high prompt.est_tokens on rag.prompt_build and possibly higher latency/cost. No alert is guaranteed unless its configured threshold is crossed.&lt;/div&gt;" style="shape=note;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;spacing=8;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="110" y="480" width="1250" height="115" as="geometry"/>
+        </mxCell>
+        <mxCell id="e0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="s0" target="s1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="s1" target="s2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="s2" target="s3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#4d4d4d;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="s3" target="s4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

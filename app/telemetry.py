@@ -4,6 +4,7 @@ from __future__ import annotations
 import logging
 import os
 import time
+import atexit
 from contextlib import contextmanager
 from typing import Iterator
 
@@ -18,13 +19,36 @@ tracer = trace.get_tracer("llm-flight-recorder", "1.0.0")
 
 
 def init_telemetry() -> bool:
-    """Start openlit (auto-instruments OpenAI-compatible client + Chroma). Never crashes the app."""
+    """Start OTLP log export and OpenLIT instrumentation without blocking app startup."""
     if not settings.telemetry_enabled:
         log.info("Telemetry disabled (TELEMETRY_ENABLED=false)")
         return False
     os.environ.setdefault("OTEL_EXPORTER_OTLP_ENDPOINT", settings.otlp_endpoint)
     os.environ.setdefault("OTEL_METRIC_EXPORT_INTERVAL", "5000")  # demo-friendly: push every 5s
     os.environ.setdefault("OTEL_BSP_SCHEDULE_DELAY", "1000")
+    try:
+        from opentelemetry._logs import set_logger_provider
+        from opentelemetry.exporter.otlp.proto.http._log_exporter import OTLPLogExporter
+        from opentelemetry.sdk._logs import LoggerProvider, LoggingHandler
+        from opentelemetry.sdk._logs.export import BatchLogRecordProcessor
+        from opentelemetry.sdk.resources import Resource
+
+        provider = LoggerProvider(resource=Resource.create({
+            "service.name": settings.service_name,
+            "deployment.environment.name": settings.environment,
+        }))
+        provider.add_log_record_processor(BatchLogRecordProcessor(OTLPLogExporter(
+            endpoint=f"{settings.otlp_endpoint.rstrip('/')}/v1/logs")))
+        set_logger_provider(provider)
+        handler = LoggingHandler(level=logging.NOTSET, logger_provider=provider)
+        handler._flight_recorder_otlp = True  # type: ignore[attr-defined]
+        root = logging.getLogger()
+        if not any(getattr(h, "_flight_recorder_otlp", False) for h in root.handlers):
+            root.addHandler(handler)
+        atexit.register(provider.shutdown)
+        log.info("OTLP log export started -> %s/v1/logs", settings.otlp_endpoint.rstrip('/'))
+    except Exception as exc:  # noqa: BLE001
+        log.warning("OTLP log export init failed (%s); continuing without Loki export", exc)
     try:
         import openlit
 

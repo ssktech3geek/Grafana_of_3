@@ -13,10 +13,9 @@ from . import overrides as ov
 from .chaos import ProviderOutage, SimulatedRateLimit
 from .config import settings
 from .metrics import Labels, rec
-from .mock_llm import mock_complete
 from .pricing import cost_usd, estimate_tokens
 
-RETRYABLE = {"rate_limit", "timeout", "connection", "server_error"}
+RETRYABLE = {"rate_limit", "timeout", "connection", "server_error", "auth"}
 
 
 class LLMError(Exception):
@@ -37,17 +36,21 @@ class LLMResult:
     model: str = ""
 
 
-_client = None
+_clients = {}
 
 
 def get_client():
-    global _client
-    if _client is None:
-        from openai import AsyncOpenAI
+    return _get_client(settings.llm_model)
 
-        _client = AsyncOpenAI(base_url=settings.llm_base_url or None, api_key=settings.llm_api_key or "missing-key",
-                              timeout=settings.llm_timeout_s, max_retries=0)  # we do our own counted retries
-    return _client
+
+def _get_client(model: str | None):
+    provider = "grok" if model == settings.llm_fallback_model else "openai"
+    if provider not in _clients:
+        from openai import AsyncOpenAI
+        key = settings.grok_api_key if provider == "grok" else settings.llm_api_key
+        base = settings.grok_api_base if provider == "grok" else None
+        _clients[provider] = AsyncOpenAI(base_url=base, api_key=key, timeout=settings.llm_timeout_s, max_retries=0)
+    return _clients[provider]
 
 
 def classify(exc: BaseException) -> str:
@@ -66,7 +69,9 @@ def classify(exc: BaseException) -> str:
     if isinstance(exc, openai.BadRequestError):
         return "bad_request"
     if isinstance(exc, openai.APIStatusError):
-        return "server_error" if exc.status_code >= 500 else "client_error"
+        return "server_error" if exc.status_code >= 500 or exc.status_code in {402, 403, 429} else "client_error"
+    if isinstance(exc, openai.APIError):
+        return "server_error"
     return "unknown"
 
 
@@ -82,8 +87,14 @@ async def chaos_gate(chaos: str | None, model: str) -> None:
 
 
 def request_kwargs(model: str, messages: list[dict[str, str]]) -> dict:
-    kw: dict = {"model": model, "messages": messages, "max_tokens": settings.max_output_tokens}
-    if settings.llm_temperature >= 0:
+    # OpenAI's newer chat models require max_completion_tokens. xAI's
+    # OpenAI-compatible endpoint continues to accept max_tokens.
+    token_limit = "max_tokens" if model == settings.llm_fallback_model else "max_completion_tokens"
+    kw: dict = {"model": model, "messages": messages, token_limit: settings.max_output_tokens}
+    model_id = model.lower()
+    reasoning_model = model_id.startswith(("o1", "o3", "o4", "gpt-5", "gpt-6"))
+    is_grok = model == settings.llm_fallback_model
+    if settings.llm_temperature >= 0 and (is_grok or not reasoning_model):
         kw["temperature"] = settings.llm_temperature
     if settings.llm_reasoning_effort:
         kw["reasoning_effort"] = settings.llm_reasoning_effort
@@ -92,9 +103,7 @@ def request_kwargs(model: str, messages: list[dict[str, str]]) -> dict:
 
 async def _call_once(messages: list[dict[str, str]], model: str, chaos: str | None):
     await chaos_gate(chaos, model)
-    if settings.is_mock:
-        return await mock_complete(messages, settings.max_output_tokens, model)
-    resp = await get_client().chat.completions.create(**request_kwargs(model, messages))
+    resp = await _get_client(model).chat.completions.create(**request_kwargs(model, messages))
     text = (resp.choices[0].message.content or "").strip()
     usage = resp.usage
     tin = usage.prompt_tokens if usage else estimate_tokens(" ".join(m["content"] for m in messages))
@@ -146,8 +155,11 @@ async def chat(messages: list[dict[str, str]], labels: Labels, *, kind: str, cha
     """kind: answer | waste | judge. Routing: force_fallback override, or auto fallback after exhausted retries."""
     span = trace.get_current_span()
     chosen = pick_model(labels, model)
-    span.set_attributes({"gen_ai.operation.name": "chat", "gen_ai.system": settings.llm_provider,
+    span.set_attributes({"gen_ai.operation.name": "chat", "gen_ai.system": "grok" if chosen == settings.llm_fallback_model else "openai",
                          "gen_ai.request.model": chosen, "llm.kind": kind})
+    if ov.get("force_fallback", False) and chosen == settings.llm_fallback_model and labels.model != chosen:
+        rec().fallback(labels, "override")
+        span.add_event("llm.fallback", {"from": labels.model, "to": chosen, "reason": "override"})
     try:
         return await _attempts(messages, replace(labels, model=chosen), kind, chaos)
     except LLMError as exc:

@@ -10,7 +10,7 @@ docker compose --profile loadgen up --build       # Grafana stack + app + healer
 pip install -r requirements-tools.txt             # for the scripts below (on your machine, not in Docker)
 ```
 Grafana: http://localhost:3000 (admin / admin) -> Dashboards -> *LLM Flight Recorder* (5 views, linked at the top).
-Healer status: http://localhost:9000/status. Default `LLM_PROVIDER=mock` needs **no API key**.
+Healer status: http://localhost:9000/status. Configure `OPENAI_API_KEY` and `GROK_API_KEY` in `.env` for primary and fallback routing.
 
 ## Architecture
 ```mermaid

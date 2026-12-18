@@ -10,7 +10,12 @@ import chromadb
 from chromadb.config import Settings as ChromaSettings
 
 from .config import settings
-from .mock_llm import words
+import re
+
+STOP = set("a an the is are was were to of in on for and or with what how do does can i my me you your it this that be at by from when where which who will should would there their about if as not".split())
+
+def words(text: str) -> set[str]:
+    return {w for w in re.findall(r"[a-z0-9]+", text.lower()) if w not in STOP and len(w) > 2}
 
 DATA = Path(__file__).parent / "data" / "faq.json"
 HASH_DIM = 4096
